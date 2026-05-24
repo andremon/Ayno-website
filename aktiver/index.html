@@ -28,7 +28,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       position: relative;
     }
 
@@ -55,7 +54,7 @@
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       padding: 24px;
       position: relative;
       z-index: 1;
@@ -73,19 +72,13 @@
       width: 40px; height: 40px;
       background: linear-gradient(135deg, #7B61FF, #4A35CC);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       box-shadow: 0 0 20px rgba(123,97,255,0.4);
     }
 
     .logo-icon svg { width: 22px; height: 22px; fill: white; }
 
-    .logo-text {
-      font-family: 'Syne', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-    }
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
 
     .card {
       background: var(--surface);
@@ -104,65 +97,79 @@
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
     }
 
-    .card-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 6px;
+    /* Steg-indikator */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 28px;
     }
 
-    .card-subtitle {
+    .step-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .step-dot.done { background: var(--success); color: #000; }
+    .step-dot.active { background: var(--accent); color: white; }
+    .step-dot.pending { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.08); }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .step-line.done { background: var(--success); }
+
+    .step-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px; font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-sub {
       font-size: 14px;
       color: var(--muted);
       margin-bottom: 24px;
       line-height: 1.6;
     }
 
-    /* Tabs */
-    .tabs {
+    /* Telefonnummer-felt */
+    .phone-row {
       display: flex;
-      gap: 0;
-      margin-bottom: 24px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 10px;
-      padding: 4px;
-    }
-
-    .tab {
-      flex: 1;
-      padding: 9px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 8px;
-      transition: all 0.2s;
-      color: var(--muted);
-      border: none;
-      background: none;
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: white;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
+
+    .flag-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .flag-btn:hover { border-color: var(--accent); }
 
     .input-field {
       width: 100%;
@@ -178,18 +185,55 @@
     }
 
     .input-field::placeholder { color: var(--muted); }
-    .input-field:focus {
-      border-color: var(--accent);
-      background: rgba(123,97,255,0.05);
-    }
+    .input-field:focus { border-color: var(--accent); background: rgba(123,97,255,0.05); }
 
-    .code-input {
+    /* SMS-kode-felt */
+    .sms-code-input {
       width: 100%;
       background: rgba(123,97,255,0.06);
       border: 1px solid rgba(123,97,255,0.3);
       border-radius: 12px;
-      padding: 16px 20px;
+      padding: 18px;
       color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .sms-code-input:focus {
+      border-color: var(--accent);
+      background: rgba(123,97,255,0.1);
+      box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
+    }
+
+    .resend-row {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .resend-btn {
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      padding: 0; transition: color 0.2s;
+    }
+
+    .resend-btn:hover { color: var(--accent); }
+    .resend-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* TV-kode-felt */
+    .tv-code-input {
+      width: 100%;
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 12px;
+      padding: 16px;
+      color: #00D4FF;
       font-family: 'Syne', sans-serif;
       font-size: 28px;
       font-weight: 700;
@@ -201,16 +245,9 @@
       margin-bottom: 14px;
     }
 
-    .code-input::placeholder {
-      color: rgba(123,97,255,0.25);
-      letter-spacing: 4px;
-      font-size: 20px;
-    }
-
-    .code-input:focus {
-      border-color: var(--accent);
-      background: rgba(123,97,255,0.1);
-      box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
+    .tv-code-input:focus {
+      border-color: #00D4FF;
+      background: rgba(0,212,255,0.1);
     }
 
     .btn {
@@ -219,10 +256,8 @@
       border-radius: 12px;
       border: none;
       font-family: 'Syne', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
     }
 
     .btn-primary {
@@ -238,36 +273,16 @@
 
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .divider {
-      height: 1px;
-      background: rgba(255,255,255,0.05);
-      margin: 20px 0;
+    .btn-back {
+      width: auto; padding: 8px 0;
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 16px; transition: color 0.2s;
     }
 
-    .message {
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 14px;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      line-height: 1.5;
-    }
-
-    .message.success {
-      background: rgba(0,229,160,0.1);
-      border: 1px solid rgba(0,229,160,0.2);
-      color: var(--success);
-      display: flex;
-    }
-
-    .message.error {
-      background: rgba(255,77,109,0.1);
-      border: 1px solid rgba(255,77,109,0.2);
-      color: var(--error);
-      display: flex;
-    }
+    .btn-back:hover { color: var(--text); }
 
     .spinner {
       width: 18px; height: 18px;
@@ -275,37 +290,38 @@
       border-top-color: white;
       border-radius: 50%;
       animation: spin 0.6s linear infinite;
-      display: none;
-      margin: 0 auto;
+      display: none; margin: 0 auto;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .message {
+      padding: 11px 14px; border-radius: 10px;
+      font-size: 13px; margin-top: 12px;
+      display: none; align-items: center; gap: 8px; line-height: 1.5;
+    }
+
+    .message.success { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); color: var(--success); display: flex; }
+    .message.error { background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.2); color: var(--error); display: flex; }
+
+    /* Bruker-badge */
     .user-badge {
       display: none;
-      align-items: center;
-      gap: 10px;
+      align-items: center; gap: 10px;
       padding: 10px 14px;
       background: rgba(0,229,160,0.08);
       border: 1px solid rgba(0,229,160,0.15);
-      border-radius: 10px;
-      margin-bottom: 20px;
+      border-radius: 10px; margin-bottom: 16px;
     }
 
     .user-badge.show { display: flex; }
-    .user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; flex-shrink: 0; }
-    .user-email { font-size: 13px; color: var(--success); flex: 1; }
-    .user-logout { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
-    .user-logout:hover { color: var(--text); }
+    .user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
+    .user-phone { font-size: 13px; color: var(--success); flex: 1; }
+    .user-change { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
+    .user-change:hover { color: var(--text); }
 
-    .success-overlay {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 16px 0;
-    }
-
+    /* Suksess */
+    .success-overlay { display: none; flex-direction: column; align-items: center; text-align: center; padding: 16px 0; }
     .success-overlay.show { display: flex; }
 
     .success-icon {
@@ -313,52 +329,28 @@
       background: rgba(0,229,160,0.1);
       border: 2px solid var(--success);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       margin-bottom: 16px;
       animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    @keyframes popIn {
-      from { transform: scale(0); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    .success-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--success);
-      margin-bottom: 8px;
-    }
-
+    .success-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
     .success-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
     .hidden { display: none !important; }
+    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--muted); }
 
-    .footer {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .password-hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: -6px;
-      padding-left: 4px;
-    }
+    .countdown { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
+    .countdown span { color: var(--accent); font-weight: 600; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <div class="logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-    </div>
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     <span class="logo-text">AyMedia</span>
   </div>
 
@@ -367,236 +359,301 @@
     <!-- Suksess -->
     <div class="success-overlay" id="successOverlay">
       <div class="success-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <div class="success-title">TV aktivert!</div>
+      <div class="success-title">TV aktivert! 🎉</div>
       <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
     </div>
 
-    <!-- Hovedinnhold -->
-    <div id="mainContent">
-      <div class="card-title">Aktiver din enhet</div>
-      <div class="card-subtitle">Logg inn eller opprett konto, og tast inn koden som vises på TV-en.</div>
-
-      <!-- Innlogget-badge -->
-      <div class="user-badge" id="userBadge">
-        <div class="user-dot"></div>
-        <span class="user-email" id="userEmail"></span>
-        <button class="user-logout" onclick="signOut()">Logg ut</button>
-      </div>
-
-      <!-- Auth-seksjon -->
-      <div id="authSection">
-        <!-- Tabs -->
-        <div class="tabs">
-          <button class="tab active" id="tabLogin" onclick="switchTab('login')">Logg inn</button>
-          <button class="tab" id="tabRegister" onclick="switchTab('register')">Opprett konto</button>
-        </div>
-
-        <!-- Innlogging -->
-        <div id="loginForm">
-          <div class="input-group">
-            <input type="email" class="input-field" id="loginEmail" placeholder="E-post" autocomplete="email">
-            <input type="password" class="input-field" id="loginPass" placeholder="Passord" autocomplete="current-password">
-          </div>
-          <button class="btn btn-primary" onclick="signIn()" id="loginBtn">Logg inn</button>
-          <div class="spinner" id="loginSpinner"></div>
-        </div>
-
-        <!-- Registrering -->
-        <div id="registerForm" class="hidden">
-          <div class="input-group">
-            <input type="email" class="input-field" id="regEmail" placeholder="E-post" autocomplete="email">
-            <input type="password" class="input-field" id="regPass" placeholder="Passord (min. 6 tegn)" autocomplete="new-password">
-            <input type="password" class="input-field" id="regPass2" placeholder="Bekreft passord" autocomplete="new-password">
-          </div>
-          <button class="btn btn-primary" onclick="register()" id="registerBtn">Opprett konto</button>
-          <div class="spinner" id="registerSpinner"></div>
-        </div>
-
-        <div class="message" id="authMessage"></div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- Kode -->
-      <div id="codeSection">
-        <div class="section-label">Aktiveringskode fra TV</div>
-        <input type="text" class="code-input" id="codeInput"
-          placeholder="XXX XXX" maxlength="7"
-          oninput="formatCode(this)">
-        <button class="btn btn-primary" onclick="activate()" id="activateBtn" disabled>
-          Aktiver TV
-        </button>
-        <div class="spinner" id="activateSpinner"></div>
-        <div class="message" id="activateMessage"></div>
-      </div>
+    <!-- Steg-indikator -->
+    <div class="steps-bar" id="stepsBar">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-dot pending" id="dot2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-dot pending" id="dot3">3</div>
     </div>
-  </div>
 
+    <!-- STEG 1: Telefonnummer -->
+    <div id="step1">
+      <div class="step-title">Logg inn</div>
+      <div class="step-sub">Skriv inn mobilnummeret ditt — vi sender deg en bekreftelseskode på SMS.</div>
+
+      <div class="phone-row">
+        <button class="flag-btn" id="countryBtn" onclick="toggleCountry()">🇳🇴 +47</button>
+        <input type="tel" class="input-field" id="phoneInput"
+          placeholder="Mobilnummer" inputmode="numeric"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+      </div>
+
+      <!-- Landkode-velger (skjult) -->
+      <div id="countryPicker" class="hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px;margin-bottom:12px;">
+        <div onclick="setCountry('🇳🇴','+47')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇳🇴 Norge +47</div>
+        <div onclick="setCountry('🇸🇪','+46')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇸🇪 Sverige +46</div>
+        <div onclick="setCountry('🇩🇰','+45')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇩🇰 Danmark +45</div>
+        <div onclick="setCountry('🇬🇧','+44')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇬🇧 UK +44</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="sendCode()" id="sendBtn">Send kode på SMS</button>
+      <div class="spinner" id="sendSpinner"></div>
+      <div class="message" id="step1Message"></div>
+    </div>
+
+    <!-- STEG 2: SMS-kode -->
+    <div id="step2" class="hidden">
+      <button class="btn-back" onclick="goBack(1)">← Endre nummer</button>
+      <div class="step-title">Bekreft SMS</div>
+      <div class="step-sub" id="step2Sub">Vi har sendt en 6-sifret kode til ditt nummer.</div>
+
+      <div class="countdown" id="countdown"></div>
+
+      <input type="text" class="sms-code-input" id="smsCodeInput"
+        placeholder="000000" maxlength="6" inputmode="numeric"
+        oninput="this.value=this.value.replace(/[^0-9]/g,''); checkSmsCode()">
+
+      <div class="resend-row">
+        <button class="resend-btn" id="resendBtn" onclick="sendCode(true)" disabled>
+          Send kode på nytt
+        </button>
+      </div>
+
+      <button class="btn btn-primary" onclick="verifyCode()" id="verifyBtn" disabled>Bekreft</button>
+      <div class="spinner" id="verifySpinner"></div>
+      <div class="message" id="step2Message"></div>
+    </div>
+
+    <!-- STEG 3: TV-kode -->
+    <div id="step3" class="hidden">
+      <div class="user-badge show" id="userBadge">
+        <div class="user-dot"></div>
+        <span class="user-phone" id="userPhone"></span>
+        <button class="user-change" onclick="goBack(1)">Endre</button>
+      </div>
+
+      <div class="step-title">Aktiver TV</div>
+      <div class="step-sub">Tast inn de 6 tegnene som vises på TV-skjermen din.</div>
+
+      <input type="text" class="tv-code-input" id="tvCodeInput"
+        placeholder="XXX XXX" maxlength="7"
+        oninput="formatTvCode(this)">
+
+      <button class="btn btn-primary" onclick="activateTV()" id="activateBtn" disabled>Aktiver TV</button>
+      <div class="spinner" id="activateSpinner"></div>
+      <div class="message" id="step3Message"></div>
+    </div>
+
+  </div>
   <div class="footer">AyMedia · ay.no</div>
 </div>
 
 <script>
-  const FIREBASE_API_KEY = 'AIzaSyDmqMK8vnwjQObOZowg845iiXLTlCqI5Lk';
   const SIGNAL_BASE = 'https://signal.ay.no';
 
-  let currentUser = null;
-  let idToken = null;
+  let currentCountryCode = '+47';
+  let currentCountryFlag = '🇳🇴';
+  let authToken = null;
+  let countdownInterval = null;
+  let resendCountdown = 60;
 
-  // Hent kode fra URL
+  // Hent TV-kode fra URL
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const kode = params.get('kode');
     if (kode) {
       const clean = kode.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      document.getElementById('codeInput').value = clean.length === 6
+      // Lagre til steg 3
+      window._prefillCode = clean.length === 6
         ? `${clean.substring(0, 3)} ${clean.substring(3)}` : clean;
-      checkActivateReady();
     }
   });
 
-  // Tab-bytte
-  window.switchTab = (tab) => {
-    const isLogin = tab === 'login';
-    document.getElementById('tabLogin').classList.toggle('active', isLogin);
-    document.getElementById('tabRegister').classList.toggle('active', !isLogin);
-    document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-    document.getElementById('registerForm').classList.toggle('hidden', isLogin);
-    document.getElementById('authMessage').className = 'message';
+  // Landkode
+  window.toggleCountry = () => {
+    document.getElementById('countryPicker').classList.toggle('hidden');
   };
 
-  window.formatCode = (input) => {
+  window.setCountry = (flag, code) => {
+    currentCountryFlag = flag;
+    currentCountryCode = code;
+    document.getElementById('countryBtn').textContent = `${flag} ${code}`;
+    document.getElementById('countryPicker').classList.add('hidden');
+  };
+
+  // Steg-navigasjon
+  function goToStep(n) {
+    [1,2,3].forEach(i => {
+      document.getElementById(`step${i}`).classList.toggle('hidden', i !== n);
+      const dot = document.getElementById(`dot${i}`);
+      if (i < n) { dot.className = 'step-dot done'; dot.innerHTML = '✓'; }
+      else if (i === n) { dot.className = 'step-dot active'; dot.textContent = i; }
+      else { dot.className = 'step-dot pending'; dot.textContent = i; }
+    });
+    if (n > 1) document.getElementById('line1').classList.toggle('done', n > 1);
+    if (n > 2) document.getElementById('line2').classList.toggle('done', n > 2);
+  }
+
+  window.goBack = (step) => goToStep(step);
+
+  // Steg 1: Send SMS
+  window.sendCode = async (isResend = false) => {
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!phone || phone.length < 8) {
+      return showMsg('step1Message', 'Skriv inn et gyldig mobilnummer', 'error');
+    }
+
+    const fullPhone = currentCountryCode + phone;
+    window._currentPhone = fullPhone;
+
+    setLoading('send', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/auth/send-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: fullPhone })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Feil ved sending');
+
+      document.getElementById('step2Sub').textContent =
+        `Vi har sendt en 6-sifret kode til ${fullPhone}`;
+
+      goToStep(2);
+      startResendCountdown();
+
+      if (isResend) {
+        document.getElementById('smsCodeInput').value = '';
+        showMsg('step2Message', 'Ny kode sendt!', 'success');
+      }
+    } catch (e) {
+      showMsg('step1Message', e.message, 'error');
+    } finally {
+      setLoading('send', false);
+    }
+  };
+
+  // Nedtelling for ny kode
+  function startResendCountdown() {
+    resendCountdown = 60;
+    const resendBtn = document.getElementById('resendBtn');
+    const countdownEl = document.getElementById('countdown');
+    resendBtn.disabled = true;
+
+    clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+      resendCountdown--;
+      countdownEl.innerHTML = `Send ny kode om <span>${resendCountdown}s</span>`;
+      if (resendCountdown <= 0) {
+        clearInterval(countdownInterval);
+        countdownEl.textContent = '';
+        resendBtn.disabled = false;
+      }
+    }, 1000);
+  }
+
+  function checkSmsCode() {
+    const val = document.getElementById('smsCodeInput').value;
+    document.getElementById('verifyBtn').disabled = val.length !== 6;
+  }
+
+  // Steg 2: Verifiser kode
+  window.verifyCode = async () => {
+    const code = document.getElementById('smsCodeInput').value.trim();
+    if (code.length !== 6) return showMsg('step2Message', 'Skriv inn 6-sifret kode', 'error');
+
+    setLoading('verify', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/auth/verify-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: window._currentPhone, code })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Feil kode');
+
+      authToken = data.token;
+      clearInterval(countdownInterval);
+
+      document.getElementById('userPhone').textContent = window._currentPhone;
+      goToStep(3);
+
+      // Fyll inn TV-kode om den kom fra QR
+      if (window._prefillCode) {
+        document.getElementById('tvCodeInput').value = window._prefillCode;
+        checkTvCode();
+      }
+    } catch (e) {
+      showMsg('step2Message', e.message, 'error');
+    } finally {
+      setLoading('verify', false);
+    }
+  };
+
+  // TV-kode formatering
+  window.formatTvCode = (input) => {
     let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (val.length > 3) val = val.substring(0, 3) + ' ' + val.substring(3, 6);
     input.value = val;
-    checkActivateReady();
+    checkTvCode();
   };
 
-  function checkActivateReady() {
-    const code = document.getElementById('codeInput').value.replace(/\s/g, '');
-    document.getElementById('activateBtn').disabled = !(currentUser && code.length === 6);
+  function checkTvCode() {
+    const val = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
+    document.getElementById('activateBtn').disabled = val.length !== 6;
   }
 
-  function setAuthState(uid, email, token) {
-    currentUser = uid;
-    idToken = token;
-    document.getElementById('authSection').classList.add('hidden');
-    document.getElementById('userBadge').classList.add('show');
-    document.getElementById('userEmail').textContent = email;
-    checkActivateReady();
-  }
-
-  // Innlogging
-  window.signIn = async () => {
-    const email = document.getElementById('loginEmail').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    if (!email || !pass) return showAuthMsg('Fyll inn e-post og passord', 'error');
-
-    setLoading('login', true);
-    try {
-      const res = await fetch(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,
-        { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password: pass, returnSecureToken: true }) }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Innlogging feilet');
-      setAuthState(data.localId, email, data.idToken);
-    } catch (e) {
-      const msg = e.message === 'INVALID_LOGIN_CREDENTIALS'
-        ? 'Feil e-post eller passord' : e.message;
-      showAuthMsg(msg, 'error');
-    } finally { setLoading('login', false); }
-  };
-
-  // Registrering
-  window.register = async () => {
-    const email = document.getElementById('regEmail').value.trim();
-    const pass = document.getElementById('regPass').value;
-    const pass2 = document.getElementById('regPass2').value;
-
-    if (!email || !pass) return showAuthMsg('Fyll inn e-post og passord', 'error');
-    if (pass.length < 6) return showAuthMsg('Passordet må være minst 6 tegn', 'error');
-    if (pass !== pass2) return showAuthMsg('Passordene er ikke like', 'error');
-
-    setLoading('register', true);
-    try {
-      const res = await fetch(
-        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_API_KEY}`,
-        { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password: pass, returnSecureToken: true }) }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Registrering feilet');
-      setAuthState(data.localId, email, data.idToken);
-      showAuthMsg('Konto opprettet! Du er nå innlogget.', 'success');
-    } catch (e) {
-      const msg = e.message === 'EMAIL_EXISTS'
-        ? 'E-posten er allerede registrert — logg inn i stedet'
-        : e.message === 'WEAK_PASSWORD : Password should be at least 6 characters'
-        ? 'Passordet må være minst 6 tegn'
-        : e.message;
-      showAuthMsg(msg, 'error');
-    } finally { setLoading('register', false); }
-  };
-
-  window.signOut = () => {
-    currentUser = null; idToken = null;
-    document.getElementById('authSection').classList.remove('hidden');
-    document.getElementById('userBadge').classList.remove('show');
-    document.getElementById('userEmail').textContent = '';
-    document.getElementById('activateBtn').disabled = true;
-    document.getElementById('authMessage').className = 'message';
-  };
-
-  // Aktiver
-  window.activate = async () => {
-    const code = document.getElementById('codeInput').value.replace(/\s/g, '');
-    if (code.length !== 6) return showActivateMsg('Skriv inn 6-tegns kode', 'error');
-    if (!idToken) return showActivateMsg('Logg inn først', 'error');
+  // Steg 3: Aktiver TV
+  window.activateTV = async () => {
+    const code = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
+    if (code.length !== 6) return showMsg('step3Message', 'Skriv inn 6-tegns kode', 'error');
+    if (!authToken) return showMsg('step3Message', 'Logg inn på nytt', 'error');
 
     setLoading('activate', true);
     try {
-      const res = await fetch(`${SIGNAL_BASE}/api/activate`, {
+      const res = await fetch(`${SIGNAL_BASE}/api/activate-phone`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, idToken })
+        body: JSON.stringify({ code, token: authToken })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Aktivering feilet');
-      document.getElementById('mainContent').classList.add('hidden');
-      document.getElementById('successOverlay').classList.add('show');
+
+      document.querySelector('.card').innerHTML = `
+        <div class="success-overlay show">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="success-title">TV aktivert! 🎉</div>
+          <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
+        </div>
+      `;
     } catch (e) {
-      showActivateMsg(e.message, 'error');
-    } finally { setLoading('activate', false); }
+      showMsg('step3Message', e.message, 'error');
+    } finally {
+      setLoading('activate', false);
+    }
   };
 
   // Enter-tast
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
-    if (currentUser) { activate(); return; }
-    const isRegister = !document.getElementById('registerForm').classList.contains('hidden');
-    if (isRegister) register(); else signIn();
+    if (!document.getElementById('step1').classList.contains('hidden')) { sendCode(); return; }
+    if (!document.getElementById('step2').classList.contains('hidden')) { verifyCode(); return; }
+    if (!document.getElementById('step3').classList.contains('hidden')) { activateTV(); return; }
   });
 
   function setLoading(type, loading) {
-    const btnId = type === 'login' ? 'loginBtn' : type === 'register' ? 'registerBtn' : 'activateBtn';
-    const spinnerId = type === 'login' ? 'loginSpinner' : type === 'register' ? 'registerSpinner' : 'activateSpinner';
+    const map = {
+      send: ['sendBtn', 'sendSpinner'],
+      verify: ['verifyBtn', 'verifySpinner'],
+      activate: ['activateBtn', 'activateSpinner']
+    };
+    const [btnId, spinnerId] = map[type];
     document.getElementById(btnId).style.display = loading ? 'none' : 'block';
     document.getElementById(spinnerId).style.display = loading ? 'block' : 'none';
   }
 
-  function showAuthMsg(text, type) {
-    const el = document.getElementById('authMessage');
-    el.textContent = text;
-    el.className = `message ${type}`;
-  }
-
-  function showActivateMsg(text, type) {
-    const el = document.getElementById('activateMessage');
+  function showMsg(elId, text, type) {
+    const el = document.getElementById(elId);
     el.textContent = text;
     el.className = `message ${type}`;
   }
