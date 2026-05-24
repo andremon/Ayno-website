@@ -1,662 +1,399 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AyMedia — Aktiver din enhet</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #07070F;
-      --surface: #0F0F1A;
-      --border: rgba(123, 97, 255, 0.15);
-      --accent: #7B61FF;
-      --text: #F0EEFF;
-      --muted: rgba(240, 238, 255, 0.4);
-      --success: #00E5A0;
-      --error: #FF4D6D;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AyMedia — Din private medieserver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --indigo: #7B61FF;
+  --indigo-light: #A78BFA;
+  --indigo-dim: #7B61FF20;
+  --cyan: #00D4FF;
+  --cyan-dim: #00D4FF15;
+  --obsidian: #07070F;
+  --surface: #0F0F1A;
+  --surface2: #16162A;
+  --border: #ffffff0f;
+  --text: #F0EEFF;
+  --text2: #94a3b8;
+  --text3: #475569;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--obsidian);color:var(--text);min-height:100vh;overflow-x:hidden}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+/* ── HEADER ── */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--obsidian) 60%,transparent);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-.5px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#7B61FF,#4A35CC);border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(123,97,255,0.4)}
+.logo-icon svg{width:18px;height:18px;fill:white}
+.logo-sub{font-size:13px;font-weight:400;color:var(--text2);margin-left:4px}
+nav{display:flex;align-items:center;gap:8px}
+nav a{color:var(--text2);text-decoration:none;font-size:13px;padding:7px 14px;border-radius:8px;transition:all .2s}
+nav a:hover{color:var(--text);background:var(--border)}
+.nav-cta{background:linear-gradient(135deg,#7B61FF,#4A35CC)!important;color:white!important;padding:8px 18px!important;border-radius:8px;font-weight:500}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px)}
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(123,97,255,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,#7B61FF18,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,#00D4FF08,transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 30%,transparent 80%);pointer-events:none;opacity:.5}
+.hero-content{position:relative;z-index:1;max-width:760px}
 
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(123,97,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(123,97,255,0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
-    }
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--indigo-dim);border:1px solid #7B61FF30;border-radius:20px;padding:6px 16px;font-size:12px;color:var(--indigo-light);font-weight:500;margin-bottom:28px;letter-spacing:.5px;text-transform:uppercase}
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      padding: 24px;
-      position: relative;
-      z-index: 1;
-    }
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,7vw,78px);line-height:1.05;letter-spacing:-2px;color:#fff;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#7B61FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 32px;
-      justify-content: center;
-    }
+.hero p{font-size:18px;color:var(--text2);line-height:1.7;max-width:540px;margin:0 auto 36px;font-weight:300}
 
-    .logo-icon {
-      width: 40px; height: 40px;
-      background: linear-gradient(135deg, #7B61FF, #4A35CC);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 20px rgba(123,97,255,0.4);
-    }
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#7B61FF,#4A35CC);color:white;border:none;padding:15px 30px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 4px 24px rgba(123,97,255,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(123,97,255,0.4)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border);padding:15px 30px;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-ghost:hover{border-color:#ffffff30;color:var(--text)}
 
-    .logo-icon svg { width: 22px; height: 22px; fill: white; }
+/* TV-mockup */
+.hero-visual{position:relative;margin-top:60px;display:flex;justify-content:center}
+.tv-frame{width:min(560px,90vw);background:var(--surface);border:2px solid rgba(123,97,255,0.2);border-radius:16px;padding:20px;box-shadow:0 0 60px rgba(123,97,255,0.15),0 40px 80px rgba(0,0,0,0.4)}
+.tv-screen{background:#0A0A0F;border-radius:8px;padding:24px;display:flex;gap:16px;align-items:center}
+.tv-qr{width:80px;height:80px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tv-qr svg{width:64px;height:64px}
+.tv-info{flex:1;text-align:left}
+.tv-logo-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.tv-logo-icon{width:28px;height:28px;background:linear-gradient(135deg,#7B61FF,#4A35CC);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.tv-logo-icon svg{width:16px;height:16px;fill:white}
+.tv-divider{width:1px;height:20px;background:rgba(255,255,255,0.15)}
+.tv-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:white}
+.tv-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.tv-step{display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(255,255,255,0.5)}
+.tv-step-num{width:16px;height:16px;border-radius:50%;border:1px solid rgba(123,97,255,0.5);display:flex;align-items:center;justify-content:center;font-size:9px;color:#A78BFA;flex-shrink:0}
+.tv-code{font-family:'DM Mono',monospace;font-size:22px;font-weight:700;color:#7B61FF;letter-spacing:6px}
+.tv-stand{width:60px;height:10px;background:var(--surface2);border-radius:0 0 4px 4px;margin:0 auto}
+.tv-base{width:100px;height:4px;background:var(--surface2);border-radius:2px;margin:0 auto}
 
-    .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+/* ── SCROLL ── */
+.scroll-hint{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text3);font-size:11px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-    }
+/* ── HVORDAN DET FUNGERER ── */
+.how-section{position:relative;z-index:1;padding:100px 40px;max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;color:var(--indigo-light);font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);letter-spacing:-1px;color:#fff;margin-bottom:14px}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.6;max-width:480px;margin-bottom:60px}
 
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(123,97,255,0.3),rgba(0,212,255,0.3),transparent);pointer-events:none}
 
-    /* Steg-indikator */
-    .steps-bar {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      margin-bottom: 28px;
-    }
+.step-card{padding:32px 24px;text-align:center;position:relative}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--surface2);border:1px solid rgba(123,97,255,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--indigo-light);position:relative;z-index:1}
+.step-icon{font-size:22px;margin-bottom:14px}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:8px}
+.step-desc{font-size:14px;color:var(--text2);line-height:1.6}
 
-    .step-dot {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700;
-      font-family: 'Syne', sans-serif;
-      transition: all 0.3s;
-      flex-shrink: 0;
-    }
+/* ── FEATURES ── */
+.features-section{position:relative;z-index:1;padding:80px 40px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.features-inner{max-width:1100px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.feature-card{background:var(--obsidian);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
+.feature-card:hover{border-color:rgba(123,97,255,0.2);transform:translateY(-2px)}
+.feature-card:hover::before{opacity:1;background:radial-gradient(circle at 80% 20%,var(--indigo-dim),transparent 60%)}
+.feature-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:8px}
+.feature-desc{font-size:14px;color:var(--text2);line-height:1.6}
 
-    .step-dot.done { background: var(--success); color: #000; }
-    .step-dot.active { background: var(--accent); color: white; }
-    .step-dot.pending { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.08); }
+/* ── NEDLASTING ── */
+.download-section{position:relative;z-index:1;padding:100px 40px;max-width:1100px;margin:0 auto}
+.download-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+.download-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all .3s}
+.download-card:hover{border-color:rgba(123,97,255,0.2);transform:translateY(-2px)}
+.download-card.featured{border-color:rgba(123,97,255,0.3);background:linear-gradient(135deg,rgba(123,97,255,0.08),var(--surface))}
+.download-platform{display:inline-flex;align-items:center;gap:6px;background:#ffffff08;border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px;font-family:'DM Mono',monospace}
+.download-name{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#fff;margin-bottom:8px}
+.download-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:24px;flex:1}
+.download-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#7B61FF,#4A35CC);border-radius:12px;padding:14px 18px;text-decoration:none;color:white;transition:all .2s;font-weight:500;font-size:14px}
+.download-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(123,97,255,0.3)}
+.download-btn.secondary{background:#ffffff08;border:1px solid var(--border);color:var(--text2)}
+.download-btn.secondary:hover{background:#ffffff12;color:var(--text);box-shadow:none}
+.download-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.download-features li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)}
+.download-features li::before{content:'✓';color:#7B61FF;font-weight:700;flex-shrink:0}
 
-    .step-line {
-      flex: 1;
-      height: 1px;
-      background: rgba(255,255,255,0.06);
-      transition: background 0.3s;
-    }
+/* ── CTA ── */
+.cta-section{position:relative;z-index:1;padding:80px 40px;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(123,97,255,0.1),transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-1px;color:#fff;margin-bottom:16px}
+.cta-inner p{font-size:16px;color:var(--text2);margin-bottom:32px;line-height:1.6}
 
-    .step-line.done { background: var(--success); }
-
-    .step-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-
-    .step-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px; font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .step-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    /* Telefonnummer-felt */
-    .phone-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .flag-btn {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 13px 14px;
-      color: var(--text);
-      font-size: 15px;
-      cursor: pointer;
-      white-space: nowrap;
-      font-family: 'DM Sans', sans-serif;
-      transition: border-color 0.2s;
-      flex-shrink: 0;
-    }
-
-    .flag-btn:hover { border-color: var(--accent); }
-
-    .input-field {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 13px 16px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .input-field::placeholder { color: var(--muted); }
-    .input-field:focus { border-color: var(--accent); background: rgba(123,97,255,0.05); }
-
-    /* SMS-kode-felt */
-    .sms-code-input {
-      width: 100%;
-      background: rgba(123,97,255,0.06);
-      border: 1px solid rgba(123,97,255,0.3);
-      border-radius: 12px;
-      padding: 18px;
-      color: var(--accent);
-      font-family: 'Syne', sans-serif;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 10px;
-      text-align: center;
-      outline: none;
-      transition: all 0.2s;
-      margin-bottom: 8px;
-    }
-
-    .sms-code-input:focus {
-      border-color: var(--accent);
-      background: rgba(123,97,255,0.1);
-      box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
-    }
-
-    .resend-row {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .resend-btn {
-      background: none; border: none;
-      color: var(--muted); font-size: 13px;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      padding: 0; transition: color 0.2s;
-    }
-
-    .resend-btn:hover { color: var(--accent); }
-    .resend-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* TV-kode-felt */
-    .tv-code-input {
-      width: 100%;
-      background: rgba(0,212,255,0.06);
-      border: 1px solid rgba(0,212,255,0.3);
-      border-radius: 12px;
-      padding: 16px;
-      color: #00D4FF;
-      font-family: 'Syne', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 8px;
-      text-align: center;
-      text-transform: uppercase;
-      outline: none;
-      transition: all 0.2s;
-      margin-bottom: 14px;
-    }
-
-    .tv-code-input:focus {
-      border-color: #00D4FF;
-      background: rgba(0,212,255,0.1);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      font-family: 'Syne', sans-serif;
-      font-size: 15px; font-weight: 700;
-      cursor: pointer; transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #7B61FF, #4A35CC);
-      color: white;
-      box-shadow: 0 4px 20px rgba(123,97,255,0.3);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 28px rgba(123,97,255,0.4);
-    }
-
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-back {
-      width: auto; padding: 8px 0;
-      background: none; border: none;
-      color: var(--muted); font-size: 13px;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      display: flex; align-items: center; gap: 6px;
-      margin-bottom: 16px; transition: color 0.2s;
-    }
-
-    .btn-back:hover { color: var(--text); }
-
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2px solid rgba(255,255,255,0.2);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-      display: none; margin: 0 auto;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .message {
-      padding: 11px 14px; border-radius: 10px;
-      font-size: 13px; margin-top: 12px;
-      display: none; align-items: center; gap: 8px; line-height: 1.5;
-    }
-
-    .message.success { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); color: var(--success); display: flex; }
-    .message.error { background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.2); color: var(--error); display: flex; }
-
-    /* Bruker-badge */
-    .user-badge {
-      display: none;
-      align-items: center; gap: 10px;
-      padding: 10px 14px;
-      background: rgba(0,229,160,0.08);
-      border: 1px solid rgba(0,229,160,0.15);
-      border-radius: 10px; margin-bottom: 16px;
-    }
-
-    .user-badge.show { display: flex; }
-    .user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
-    .user-phone { font-size: 13px; color: var(--success); flex: 1; }
-    .user-change { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
-    .user-change:hover { color: var(--text); }
-
-    /* Suksess */
-    .success-overlay { display: none; flex-direction: column; align-items: center; text-align: center; padding: 16px 0; }
-    .success-overlay.show { display: flex; }
-
-    .success-icon {
-      width: 64px; height: 64px;
-      background: rgba(0,229,160,0.1);
-      border: 2px solid var(--success);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-    .success-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
-    .success-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
-    .hidden { display: none !important; }
-    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--muted); }
-
-    .countdown { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
-    .countdown span { color: var(--accent); font-weight: 600; }
-  </style>
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;padding:40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer p{font-size:12px;color:var(--text3)}
+footer a{color:var(--text3);text-decoration:none;font-size:12px}
+footer a:hover{color:var(--text2)}
+.footer-links{display:flex;gap:20px}
+</style>
 </head>
 <body>
 
-<div class="container">
-  <div class="logo">
+<!-- HEADER -->
+<header>
+  <a href="/" class="logo">
     <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-    <span class="logo-text">AyMedia</span>
+    AyMedia
+    <span class="logo-sub">by Ayno</span>
+  </a>
+  <nav>
+    <a href="#hvordan">Hvordan</a>
+    <a href="#funksjoner">Funksjoner</a>
+    <a href="#nedlasting">Last ned</a>
+    <a href="/aktiver" class="nav-cta">Kom i gang →</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">▶ Din private medieserver</div>
+    <h1>Se dine egne filer<br>på <em>hvilken som helst TV</em></h1>
+    <p>AyMedia lar deg streame filmer, serier og bilder fra din egen telefon eller PC til TV-en — uten abonnement, uten skyen, uten kompromisser.</p>
+    <div class="hero-cta">
+      <a href="/aktiver" class="btn-primary">▶ Kom i gang gratis</a>
+      <a href="#hvordan" class="btn-ghost">Se hvordan det fungerer ↓</a>
+    </div>
+
+    <!-- TV-mockup -->
+    <div class="hero-visual">
+      <div>
+        <div class="tv-frame">
+          <div class="tv-screen">
+            <div class="tv-qr">
+              <!-- Enkel QR-illustrasjon -->
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="26" height="26" rx="2" fill="#0A0A0F" stroke="#7B61FF" stroke-width="2"/>
+                <rect x="8" y="8" width="14" height="14" rx="1" fill="#7B61FF"/>
+                <rect x="36" y="2" width="26" height="26" rx="2" fill="#0A0A0F" stroke="#7B61FF" stroke-width="2"/>
+                <rect x="42" y="8" width="14" height="14" rx="1" fill="#7B61FF"/>
+                <rect x="2" y="36" width="26" height="26" rx="2" fill="#0A0A0F" stroke="#7B61FF" stroke-width="2"/>
+                <rect x="8" y="42" width="14" height="14" rx="1" fill="#7B61FF"/>
+                <rect x="36" y="36" width="6" height="6" fill="#7B61FF"/>
+                <rect x="46" y="36" width="6" height="6" fill="#7B61FF"/>
+                <rect x="56" y="36" width="6" height="6" fill="#7B61FF"/>
+                <rect x="36" y="46" width="6" height="6" fill="#7B61FF"/>
+                <rect x="46" y="56" width="6" height="6" fill="#7B61FF"/>
+                <rect x="56" y="46" width="6" height="6" fill="#7B61FF"/>
+                <rect x="56" y="56" width="6" height="6" fill="#7B61FF"/>
+              </svg>
+            </div>
+            <div class="tv-info">
+              <div class="tv-logo-row">
+                <div class="tv-logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                <div class="tv-divider"></div>
+                <span class="tv-title">Aktiver din enhet</span>
+              </div>
+              <div class="tv-steps">
+                <div class="tv-step"><div class="tv-step-num">1</div>Gå til ay.no/aktiver</div>
+                <div class="tv-step"><div class="tv-step-num">2</div>Logg inn med mobilnummer</div>
+                <div class="tv-step"><div class="tv-step-num">3</div>Tast inn koden</div>
+              </div>
+              <div class="tv-code">P7G LWH</div>
+            </div>
+          </div>
+        </div>
+        <div class="tv-stand"></div>
+        <div class="tv-base"></div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Scroll
+    </div>
   </div>
+</section>
 
-  <div class="card">
+<!-- HVORDAN DET FUNGERER -->
+<section class="how-section" id="hvordan">
+  <div class="section-label">Enkel oppsett</div>
+  <h2 class="section-title">Klar på 3 minutter</h2>
+  <p class="section-sub">Ingen teknisk kunnskap nødvendig. Ingen router-konfigurasjon. Bare last ned, registrer deg og se.</p>
 
-    <!-- Suksess -->
-    <div class="success-overlay" id="successOverlay">
-      <div class="success-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <div class="success-title">TV aktivert! 🎉</div>
-      <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">📲</div>
+      <div class="step-title">Last ned appen</div>
+      <div class="step-desc">Last ned AyMedia fra Google Play eller direkte fra ay.no. Installer på telefon, nettbrett eller PC.</div>
     </div>
-
-    <!-- Steg-indikator -->
-    <div class="steps-bar" id="stepsBar">
-      <div class="step-dot active" id="dot1">1</div>
-      <div class="step-line" id="line1"></div>
-      <div class="step-dot pending" id="dot2">2</div>
-      <div class="step-line" id="line2"></div>
-      <div class="step-dot pending" id="dot3">3</div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">📱</div>
+      <div class="step-title">Registrer deg</div>
+      <div class="step-desc">Logg inn med mobilnummeret ditt. Du får en SMS-kode — ingen passord å huske.</div>
     </div>
-
-    <!-- STEG 1: Telefonnummer -->
-    <div id="step1">
-      <div class="step-title">Logg inn</div>
-      <div class="step-sub">Skriv inn mobilnummeret ditt — vi sender deg en bekreftelseskode på SMS.</div>
-
-      <div class="phone-row">
-        <button class="flag-btn" id="countryBtn" onclick="toggleCountry()">🇳🇴 +47</button>
-        <input type="tel" class="input-field" id="phoneInput"
-          placeholder="Mobilnummer" inputmode="numeric"
-          oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-      </div>
-
-      <!-- Landkode-velger (skjult) -->
-      <div id="countryPicker" class="hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px;margin-bottom:12px;">
-        <div onclick="setCountry('🇳🇴','+47')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇳🇴 Norge +47</div>
-        <div onclick="setCountry('🇸🇪','+46')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇸🇪 Sverige +46</div>
-        <div onclick="setCountry('🇩🇰','+45')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇩🇰 Danmark +45</div>
-        <div onclick="setCountry('🇬🇧','+44')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇬🇧 UK +44</div>
-      </div>
-
-      <button class="btn btn-primary" onclick="sendCode()" id="sendBtn">Send kode på SMS</button>
-      <div class="spinner" id="sendSpinner"></div>
-      <div class="message" id="step1Message"></div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">📺</div>
+      <div class="step-title">Aktiver TV-en</div>
+      <div class="step-desc">Åpne AyMedia på TV-en, skann QR-koden eller tast inn koden — og du er klar!</div>
     </div>
-
-    <!-- STEG 2: SMS-kode -->
-    <div id="step2" class="hidden">
-      <button class="btn-back" onclick="goBack(1)">← Endre nummer</button>
-      <div class="step-title">Bekreft SMS</div>
-      <div class="step-sub" id="step2Sub">Vi har sendt en 6-sifret kode til ditt nummer.</div>
-
-      <div class="countdown" id="countdown"></div>
-
-      <input type="text" class="sms-code-input" id="smsCodeInput"
-        placeholder="000000" maxlength="6" inputmode="numeric"
-        oninput="this.value=this.value.replace(/[^0-9]/g,''); checkSmsCode()">
-
-      <div class="resend-row">
-        <button class="resend-btn" id="resendBtn" onclick="sendCode(true)" disabled>
-          Send kode på nytt
-        </button>
-      </div>
-
-      <button class="btn btn-primary" onclick="verifyCode()" id="verifyBtn" disabled>Bekreft</button>
-      <div class="spinner" id="verifySpinner"></div>
-      <div class="message" id="step2Message"></div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-icon">🎬</div>
+      <div class="step-title">Se og nyt</div>
+      <div class="step-desc">Velg filer fra telefonen din og stream direkte til TV-en. Hjemmevideoer, feriefilmer, alt.</div>
     </div>
-
-    <!-- STEG 3: TV-kode -->
-    <div id="step3" class="hidden">
-      <div class="user-badge show" id="userBadge">
-        <div class="user-dot"></div>
-        <span class="user-phone" id="userPhone"></span>
-        <button class="user-change" onclick="goBack(1)">Endre</button>
-      </div>
-
-      <div class="step-title">Aktiver TV</div>
-      <div class="step-sub">Tast inn de 6 tegnene som vises på TV-skjermen din.</div>
-
-      <input type="text" class="tv-code-input" id="tvCodeInput"
-        placeholder="XXX XXX" maxlength="7"
-        oninput="formatTvCode(this)">
-
-      <button class="btn btn-primary" onclick="activateTV()" id="activateBtn" disabled>Aktiver TV</button>
-      <div class="spinner" id="activateSpinner"></div>
-      <div class="message" id="step3Message"></div>
-    </div>
-
   </div>
-  <div class="footer">AyMedia · ay.no</div>
-</div>
+</section>
+
+<!-- FUNKSJONER -->
+<section class="features-section" id="funksjoner">
+  <div class="features-inner">
+    <div class="section-label">Funksjoner</div>
+    <h2 class="section-title">Alt du trenger</h2>
+    <p class="section-sub">Bygget for vanlige folk — ikke IT-eksperter.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(123,97,255,0.1)">🔒</div>
+        <div class="feature-title">Dine data — din kontroll</div>
+        <div class="feature-desc">Filene dine forlater aldri din enhet. Ingen sky-lagring, ingen tredjepart, ingen datalekkasje.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,0.1)">📱</div>
+        <div class="feature-title">Kun mobilnummer</div>
+        <div class="feature-desc">Ingen passord å huske. Logg inn med SMS-kode — enkelt og sikkert for hele familien.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(52,211,153,0.1)">📺</div>
+        <div class="feature-title">Fungerer på alle TV-er</div>
+        <div class="feature-desc">Android TV, Google TV, Chromecast — om TV-en har internett, fungerer AyMedia.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(251,146,60,0.1)">⚡</div>
+        <div class="feature-title">Direkte streaming</div>
+        <div class="feature-desc">Filer streames direkte fra din enhet til TV-en — ingen mellomlagring, ingen forsinkelse.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(244,114,182,0.1)">👨‍👩‍👧‍👦</div>
+        <div class="feature-title">Del med familien</div>
+        <div class="feature-desc">Besteforeldrene kan se barndomsvideoen av barnebarna direkte på sin TV — enkelt og fint.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(123,97,255,0.1)">🇳🇴</div>
+        <div class="feature-title">Norskutviklet</div>
+        <div class="feature-desc">Bygget i Norge, for norske brukere. Norsk support, norsk personvern, norske verdier.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEDLASTING -->
+<section class="download-section" id="nedlasting">
+  <div class="section-label">Last ned</div>
+  <h2 class="section-title">Velg din løsning</h2>
+  <p class="section-sub">Start med mobilappen — den er alt du trenger for å komme i gang.</p>
+
+  <div class="download-grid">
+    <!-- Mobil/nettbrett - anbefalt -->
+    <div class="download-card featured">
+      <div class="download-platform">📱 Android · Anbefalt</div>
+      <div class="download-name">AyMedia<br>Mobil & Nettbrett</div>
+      <div class="download-desc">Den komplette AyMedia-opplevelsen. Stream fra telefonen din, administrer innhold og aktiver TV-en — alt i én app.</div>
+      <ul class="download-features">
+        <li>Stream direkte fra telefon/nettbrett</li>
+        <li>Dashboard for å styre innhold</li>
+        <li>Aktiver TV med QR-kode</li>
+        <li>Ingen PC nødvendig</li>
+      </ul>
+      <a href="/aktiver" class="download-btn">
+        <span>▶ Kom i gang</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- TV-app -->
+    <div class="download-card">
+      <div class="download-platform">📺 Android TV</div>
+      <div class="download-name">AyMedia<br>TV-app</div>
+      <div class="download-desc">Installer på din Android TV eller Google TV. Viser aktiveringsskjerm med QR-kode og streamer innhold fra din enhet.</div>
+      <ul class="download-features">
+        <li>QR-kode aktivering</li>
+        <li>Fjernkontroll-navigasjon</li>
+        <li>Støtter Android TV & Google TV</li>
+        <li>Automatisk kobling til mobil/PC</li>
+      </ul>
+      <a href="#" class="download-btn secondary" id="tvDownloadBtn">
+        <span>📥 Last ned APK</span>
+        <span>↓</span>
+      </a>
+    </div>
+
+    <!-- Desktop -->
+    <div class="download-card">
+      <div class="download-platform">💻 Windows</div>
+      <div class="download-name">AyMedia<br>Desktop Server</div>
+      <div class="download-desc">For deg med stor mediesamling på PC. Kjør som bakgrunnsapp og stream tusenvis av filer til TV-en uten å flytte dem.</div>
+      <ul class="download-features">
+        <li>Stream fra Windows-PC</li>
+        <li>Automatisk medieindeksering</li>
+        <li>Kjører stille i bakgrunnen</li>
+        <li>Ubegrenset lagring</li>
+      </ul>
+      <a href="#" class="download-btn secondary">
+        <span>💻 Kommer snart</span>
+        <span>🔔</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <h2>Klar til å prøve?</h2>
+    <p>Gratis å komme i gang. Ingen kredittkort, ingen abonnement — bare last ned og nyt.</p>
+    <a href="/aktiver" class="btn-primary" style="font-size:16px;padding:16px 36px;margin:0 auto">▶ Start gratis nå</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="/" class="logo" style="font-size:16px">
+    <div class="logo-icon" style="width:26px;height:26px"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M8 5v14l11-7z" fill="white"/></svg></div>
+    AyMedia
+  </a>
+  <p>© 2025 Ayno · ay.no · post@ay.no</p>
+  <div class="footer-links">
+    <a href="/">Ayno.no</a>
+    <a href="/aktiver">Aktiver TV</a>
+    <a href="https://sms.ay.no" target="_blank">SMS Gateway</a>
+  </div>
+</footer>
 
 <script>
-  const SIGNAL_BASE = 'https://signal.ay.no';
-
-  let currentCountryCode = '+47';
-  let currentCountryFlag = '🇳🇴';
-  let authToken = null;
-  let countdownInterval = null;
-  let resendCountdown = 60;
-
-  // Hent TV-kode fra URL
-  window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const kode = params.get('kode');
-    if (kode) {
-      const clean = kode.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      // Lagre til steg 3
-      window._prefillCode = clean.length === 6
-        ? `${clean.substring(0, 3)} ${clean.substring(3)}` : clean;
-    }
-  });
-
-  // Landkode
-  window.toggleCountry = () => {
-    document.getElementById('countryPicker').classList.toggle('hidden');
-  };
-
-  window.setCountry = (flag, code) => {
-    currentCountryFlag = flag;
-    currentCountryCode = code;
-    document.getElementById('countryBtn').textContent = `${flag} ${code}`;
-    document.getElementById('countryPicker').classList.add('hidden');
-  };
-
-  // Steg-navigasjon
-  function goToStep(n) {
-    [1,2,3].forEach(i => {
-      document.getElementById(`step${i}`).classList.toggle('hidden', i !== n);
-      const dot = document.getElementById(`dot${i}`);
-      if (i < n) { dot.className = 'step-dot done'; dot.innerHTML = '✓'; }
-      else if (i === n) { dot.className = 'step-dot active'; dot.textContent = i; }
-      else { dot.className = 'step-dot pending'; dot.textContent = i; }
+  // Smooth scroll for nav-lenker
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
     });
-    if (n > 1) document.getElementById('line1').classList.toggle('done', n > 1);
-    if (n > 2) document.getElementById('line2').classList.toggle('done', n > 2);
-  }
-
-  window.goBack = (step) => goToStep(step);
-
-  // Steg 1: Send SMS
-  window.sendCode = async (isResend = false) => {
-    const phone = document.getElementById('phoneInput').value.trim();
-    if (!phone || phone.length < 8) {
-      return showMsg('step1Message', 'Skriv inn et gyldig mobilnummer', 'error');
-    }
-
-    const fullPhone = currentCountryCode + phone;
-    window._currentPhone = fullPhone;
-
-    setLoading('send', true);
-    try {
-      const res = await fetch(`${SIGNAL_BASE}/api/auth/send-code`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: fullPhone })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Feil ved sending');
-
-      document.getElementById('step2Sub').textContent =
-        `Vi har sendt en 6-sifret kode til ${fullPhone}`;
-
-      goToStep(2);
-      startResendCountdown();
-
-      if (isResend) {
-        document.getElementById('smsCodeInput').value = '';
-        showMsg('step2Message', 'Ny kode sendt!', 'success');
-      }
-    } catch (e) {
-      showMsg('step1Message', e.message, 'error');
-    } finally {
-      setLoading('send', false);
-    }
-  };
-
-  // Nedtelling for ny kode
-  function startResendCountdown() {
-    resendCountdown = 60;
-    const resendBtn = document.getElementById('resendBtn');
-    const countdownEl = document.getElementById('countdown');
-    resendBtn.disabled = true;
-
-    clearInterval(countdownInterval);
-    countdownInterval = setInterval(() => {
-      resendCountdown--;
-      countdownEl.innerHTML = `Send ny kode om <span>${resendCountdown}s</span>`;
-      if (resendCountdown <= 0) {
-        clearInterval(countdownInterval);
-        countdownEl.textContent = '';
-        resendBtn.disabled = false;
-      }
-    }, 1000);
-  }
-
-  function checkSmsCode() {
-    const val = document.getElementById('smsCodeInput').value;
-    document.getElementById('verifyBtn').disabled = val.length !== 6;
-  }
-
-  // Steg 2: Verifiser kode
-  window.verifyCode = async () => {
-    const code = document.getElementById('smsCodeInput').value.trim();
-    if (code.length !== 6) return showMsg('step2Message', 'Skriv inn 6-sifret kode', 'error');
-
-    setLoading('verify', true);
-    try {
-      const res = await fetch(`${SIGNAL_BASE}/api/auth/verify-code`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: window._currentPhone, code })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Feil kode');
-
-      authToken = data.token;
-      clearInterval(countdownInterval);
-
-      document.getElementById('userPhone').textContent = window._currentPhone;
-      goToStep(3);
-
-      // Fyll inn TV-kode om den kom fra QR
-      if (window._prefillCode) {
-        document.getElementById('tvCodeInput').value = window._prefillCode;
-        checkTvCode();
-      }
-    } catch (e) {
-      showMsg('step2Message', e.message, 'error');
-    } finally {
-      setLoading('verify', false);
-    }
-  };
-
-  // TV-kode formatering
-  window.formatTvCode = (input) => {
-    let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (val.length > 3) val = val.substring(0, 3) + ' ' + val.substring(3, 6);
-    input.value = val;
-    checkTvCode();
-  };
-
-  function checkTvCode() {
-    const val = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
-    document.getElementById('activateBtn').disabled = val.length !== 6;
-  }
-
-  // Steg 3: Aktiver TV
-  window.activateTV = async () => {
-    const code = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
-    if (code.length !== 6) return showMsg('step3Message', 'Skriv inn 6-tegns kode', 'error');
-    if (!authToken) return showMsg('step3Message', 'Logg inn på nytt', 'error');
-
-    setLoading('activate', true);
-    try {
-      const res = await fetch(`${SIGNAL_BASE}/api/activate-phone`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, token: authToken })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Aktivering feilet');
-
-      document.querySelector('.card').innerHTML = `
-        <div class="success-overlay show">
-          <div class="success-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <div class="success-title">TV aktivert! 🎉</div>
-          <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
-        </div>
-      `;
-    } catch (e) {
-      showMsg('step3Message', e.message, 'error');
-    } finally {
-      setLoading('activate', false);
-    }
-  };
-
-  // Enter-tast
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    if (!document.getElementById('step1').classList.contains('hidden')) { sendCode(); return; }
-    if (!document.getElementById('step2').classList.contains('hidden')) { verifyCode(); return; }
-    if (!document.getElementById('step3').classList.contains('hidden')) { activateTV(); return; }
   });
 
-  function setLoading(type, loading) {
-    const map = {
-      send: ['sendBtn', 'sendSpinner'],
-      verify: ['verifyBtn', 'verifySpinner'],
-      activate: ['activateBtn', 'activateSpinner']
-    };
-    const [btnId, spinnerId] = map[type];
-    document.getElementById(btnId).style.display = loading ? 'none' : 'block';
-    document.getElementById(spinnerId).style.display = loading ? 'block' : 'none';
-  }
-
-  function showMsg(elId, text, type) {
-    const el = document.getElementById(elId);
-    el.textContent = text;
-    el.className = `message ${type}`;
-  }
+  // TV APK nedlasting — oppdater URL når APK er klar
+  document.getElementById('tvDownloadBtn').addEventListener('click', e => {
+    e.preventDefault();
+    alert('TV-appen er under utvikling. Kom tilbake snart!');
+  });
 </script>
 
 </body>
