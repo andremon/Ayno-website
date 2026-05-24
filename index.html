@@ -1,566 +1,663 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayno — Verktøy for norske bedrifter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
-<style>
-:root {
-  --indigo: #6366f1;
-  --indigo-light: #818cf8;
-  --indigo-dim: #6366f120;
-  --emerald: #34d399;
-  --obsidian: #080810;
-  --surface: #0f0f1a;
-  --surface2: #16162a;
-  --border: #ffffff0f;
-  --text: #e2e8f0;
-  --text2: #94a3b8;
-  --text3: #475569;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--obsidian);color:var(--text);min-height:100vh;overflow-x:hidden}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyMedia — Aktiver din enhet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070F;
+      --surface: #0F0F1A;
+      --border: rgba(123, 97, 255, 0.15);
+      --accent: #7B61FF;
+      --text: #F0EEFF;
+      --muted: rgba(240, 238, 255, 0.4);
+      --success: #00E5A0;
+      --error: #FF4D6D;
+    }
 
-/* ── NOISE TEXTURE ── */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* ── HEADER ── */
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--obsidian) 60%,transparent);border-bottom:1px solid var(--border)}
-.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
-.logo span{color:var(--indigo-light)}
-nav{display:flex;align-items:center;gap:6px}
-nav a{color:var(--text2);text-decoration:none;font-size:13px;padding:7px 14px;border-radius:8px;transition:all .2s}
-nav a:hover{color:var(--text);background:var(--border)}
-.nav-admin{background:var(--indigo-dim);color:var(--indigo-light)!important;border:1px solid #6366f130}
-.nav-admin:hover{background:#6366f125!important}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
 
-/* ── HERO ── */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,#6366f118,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 80%,#34d39908,transparent 60%);pointer-events:none}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 30%,transparent 80%);pointer-events:none;opacity:.5}
-.hero-content{position:relative;z-index:1;max-width:720px}
-.hero-label{display:inline-flex;align-items:center;gap:8px;background:var(--indigo-dim);border:1px solid #6366f130;border-radius:20px;padding:6px 16px;font-size:12px;color:var(--indigo-light);font-weight:500;margin-bottom:28px;letter-spacing:.5px;text-transform:uppercase}
-.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(42px,7vw,80px);line-height:1.05;letter-spacing:-2px;color:#fff;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--indigo-light)}
-.hero p{font-size:18px;color:var(--text2);line-height:1.7;max-width:520px;margin:0 auto 36px;font-weight:300}
-.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:var(--indigo);color:white;border:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
-.btn-primary:hover{background:#5558e0;transform:translateY(-1px);box-shadow:0 8px 32px #6366f140}
-.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border);padding:14px 28px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
-.btn-ghost:hover{border-color:#ffffff30;color:var(--text)}
-.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text3);font-size:11px;animation:bounce 2s infinite}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(123,97,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
 
-/* ── APPS SECTION ── */
-.apps-section{position:relative;z-index:1;padding:100px 40px;max-width:1100px;margin:0 auto}
-.section-label{font-size:11px;color:var(--indigo-light);font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
-.section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);letter-spacing:-1px;color:#fff;margin-bottom:14px}
-.section-sub{font-size:16px;color:var(--text2);line-height:1.6;max-width:480px;margin-bottom:56px}
-.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.app-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
-.app-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,var(--indigo-dim),transparent 60%);pointer-events:none;opacity:0;transition:opacity .3s}
-.app-card:hover{border-color:#6366f130;transform:translateY(-2px);box-shadow:0 16px 48px #00000040}
-.app-card:hover::before{opacity:1}
-.app-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;flex-shrink:0}
-.app-tag{display:inline-flex;align-items:center;gap:5px;background:#ffffff08;border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;font-family:'DM Mono',monospace}
-.app-name{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
-.app-desc{font-size:14px;color:var(--text2);line-height:1.6;flex:1;margin-bottom:20px}
-.app-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.meta-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
-.app-download{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffff06;border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--text);transition:all .2s}
-.app-download:hover{background:var(--indigo-dim);border-color:#6366f140;color:var(--indigo-light)}
-.app-download .dl-info{font-size:13px;font-weight:500}
-.app-download .dl-sub{font-size:11px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
-.app-download .dl-icon{font-size:18px;flex-shrink:0}
-.app-coming{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff04;border:1px dashed var(--border);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--text3)}
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(123,97,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123,97,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
 
-/* ── AYMEDIA AKTIVER-KNAPP ── */
-.app-activate{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#7B61FF15,#4A35CC10);border:1px solid #7B61FF40;border-radius:10px;padding:12px 16px;text-decoration:none;color:#c4b5fd;transition:all .2s;margin-top:8px}
-.app-activate:hover{background:linear-gradient(135deg,#7B61FF25,#4A35CC20);border-color:#7B61FF80;color:#a78bfa;transform:translateY(-1px)}
-.app-activate .dl-info{font-size:13px;font-weight:500}
-.app-activate .dl-sub{font-size:11px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
-.app-activate .dl-icon{font-size:16px;flex-shrink:0}
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
 
-/* ── EMPTY SLOT ── */
-.app-slot{background:transparent;border:1px dashed #ffffff0a;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;opacity:.4}
-.app-slot .slot-icon{font-size:28px;margin-bottom:10px;opacity:.4}
-.app-slot p{font-size:13px;color:var(--text3)}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
 
-/* ── ABOUT ── */
-.about-section{position:relative;z-index:1;padding:80px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
-.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-text h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(24px,3.5vw,36px);letter-spacing:-1px;color:#fff;margin-bottom:16px}
-.about-text p{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:14px}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.about-stat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px}
-.about-stat .num{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;color:var(--indigo-light);letter-spacing:-1px}
-.about-stat .lbl{font-size:12px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #7B61FF, #4A35CC);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(123,97,255,0.4);
+    }
 
-/* ── FOOTER ── */
-footer{position:relative;z-index:1;padding:40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-footer .logo{font-size:17px}
-footer p{font-size:12px;color:var(--text3)}
-footer a{color:var(--text3);text-decoration:none;font-size:12px}.footer a:hover{color:var(--text2)}
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
 
-/* ── ADMIN PANEL ── */
-#adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;overflow-y:auto}
-.admin-wrap{max-width:860px;margin:0 auto;padding:40px 24px}
-.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
-.admin-header h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff}
-.admin-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px}
-.admin-card h3{font-size:13px;font-weight:600;color:var(--indigo-light);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.form-group{display:flex;flex-direction:column;gap:6px}
-.form-group.full{grid-column:1/-1}
-.form-group label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.form-group input,.form-group textarea,.form-group select{padding:10px 14px;background:#1a1a2e;border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;width:100%}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--indigo)}
-.form-group textarea{resize:vertical;line-height:1.5;min-height:80px}
-.admin-save{background:var(--indigo);color:white;border:none;padding:11px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity .2s}
-.admin-save:hover{opacity:.85}
-.admin-close{background:#1e293b;border:1px solid #334155;color:var(--text2);padding:9px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
-.app-list-admin{display:flex;flex-direction:column;gap:10px}
-.app-item-admin{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.app-item-admin .aname{font-weight:600;font-size:14px;flex:1}
-.app-item-admin .aslug{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-top:2px}
-.app-item-admin .del-btn{background:none;border:1px solid #ef444430;color:#f87171;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit}
-.app-item-admin .edit-btn{background:none;border:1px solid var(--border);color:var(--text2);padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit}
-.login-bar{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
-.login-bar h3{font-size:15px;font-weight:600;color:#fff;margin-bottom:14px}
-.login-row{display:flex;gap:10px;align-items:flex-end}
-.login-row .form-group{flex:1}
-#adminStatus{font-size:12px;margin-top:8px;min-height:16px}
-.tag-select{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.tag-opt{padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:inherit;transition:all .2s}
-.tag-opt.sel{background:var(--indigo-dim);border-color:#6366f150;color:var(--indigo-light)}
-</style>
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* Steg-indikator */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+
+    .step-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .step-dot.done { background: var(--success); color: #000; }
+    .step-dot.active { background: var(--accent); color: white; }
+    .step-dot.pending { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.08); }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+
+    .step-line.done { background: var(--success); }
+
+    .step-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px; font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* Telefonnummer-felt */
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .flag-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .flag-btn:hover { border-color: var(--accent); }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-field::placeholder { color: var(--muted); }
+    .input-field:focus { border-color: var(--accent); background: rgba(123,97,255,0.05); }
+
+    /* SMS-kode-felt */
+    .sms-code-input {
+      width: 100%;
+      background: rgba(123,97,255,0.06);
+      border: 1px solid rgba(123,97,255,0.3);
+      border-radius: 12px;
+      padding: 18px;
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .sms-code-input:focus {
+      border-color: var(--accent);
+      background: rgba(123,97,255,0.1);
+      box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
+    }
+
+    .resend-row {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .resend-btn {
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      padding: 0; transition: color 0.2s;
+    }
+
+    .resend-btn:hover { color: var(--accent); }
+    .resend-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* TV-kode-felt */
+    .tv-code-input {
+      width: 100%;
+      background: rgba(0,212,255,0.06);
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 12px;
+      padding: 16px;
+      color: #00D4FF;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .tv-code-input:focus {
+      border-color: #00D4FF;
+      background: rgba(0,212,255,0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7B61FF, #4A35CC);
+      color: white;
+      box-shadow: 0 4px 20px rgba(123,97,255,0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(123,97,255,0.4);
+    }
+
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-back {
+      width: auto; padding: 8px 0;
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 16px; transition: color 0.2s;
+    }
+
+    .btn-back:hover { color: var(--text); }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none; margin: 0 auto;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .message {
+      padding: 11px 14px; border-radius: 10px;
+      font-size: 13px; margin-top: 12px;
+      display: none; align-items: center; gap: 8px; line-height: 1.5;
+    }
+
+    .message.success { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.2); color: var(--success); display: flex; }
+    .message.error { background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.2); color: var(--error); display: flex; }
+
+    /* Bruker-badge */
+    .user-badge {
+      display: none;
+      align-items: center; gap: 10px;
+      padding: 10px 14px;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.15);
+      border-radius: 10px; margin-bottom: 16px;
+    }
+
+    .user-badge.show { display: flex; }
+    .user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
+    .user-phone { font-size: 13px; color: var(--success); flex: 1; }
+    .user-change { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
+    .user-change:hover { color: var(--text); }
+
+    /* Suksess */
+    .success-overlay { display: none; flex-direction: column; align-items: center; text-align: center; padding: 16px 0; }
+    .success-overlay.show { display: flex; }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: rgba(0,229,160,0.1);
+      border: 2px solid var(--success);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .success-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
+    .success-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    .hidden { display: none !important; }
+    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--muted); }
+
+    .countdown { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
+    .countdown span { color: var(--accent); font-weight: 600; }
+  </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">ayno<span>.</span></div>
-  <nav>
-    <a href="#apps">Apper</a>
-    <a href="#om">Om oss</a>
-    <a href="https://sms.ay.no" target="_blank">SMS Gateway</a>
-    <a href="https://sms.ay.no/kunde/demo/dashboard" target="_blank" style="background:#34d39915;color:#34d399;border:1px solid #34d39930;padding:7px 14px;border-radius:8px;font-size:13px;text-decoration:none">🚀 Prøv demo</a>
-    <a href="#" class="nav-admin" id="openAdminBtn">⚙️ Rediger</a>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-label">🇳🇴 Norske verktøy for norske bedrifter</div>
-    <h1>Verktøy som<br><em>faktisk virker</em></h1>
-    <p>Enkle, pålitelige løsninger for bedrifter som vil bruke tid på det som teller — ikke på teknologi.</p>
-    <div class="hero-cta">
-      <a href="https://sms.ay.no/kunde/demo/dashboard" target="_blank" class="btn-primary">🚀 Prøv live demo</a>
-      <a href="#apps" class="btn-ghost">Se alle apper ↓</a>
-    </div>
+<div class="container">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <span class="logo-text">AyMedia</span>
   </div>
-  <div class="scroll-hint">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    Scroll
-  </div>
-</section>
 
-<!-- APPS -->
-<section class="apps-section" id="apps">
-  <div class="section-label">Nedlastinger</div>
-  <h2 class="section-title">Apper og verktøy</h2>
-  <p class="section-sub">Klikk for å laste ned direkte til din enhet.</p>
-  <div class="apps-grid" id="appsGrid">
-    <!-- Fylles av JS -->
-  </div>
-</section>
+  <div class="card">
 
-<!-- OM OSS -->
-<section class="about-section" id="om">
-  <div class="about-inner">
-    <div class="about-text">
-      <div class="section-label" style="margin-bottom:12px">Om Ayno</div>
-      <h2>Norsk teknologi — uten unødvendig kompleksitet</h2>
-      <p>Vi bygger løsninger for norske bedrifter som er enkle å ta i bruk, pålitelige i drift og lette å forstå.</p>
-      <p>Alle våre tjenester driftes innenfor Europa og er tilpasset norske behov.</p>
-      <a href="mailto:post@ay.no" class="btn-ghost" style="display:inline-flex;margin-top:12px">Kontakt oss →</a>
-    </div>
-    <div class="about-stats">
-      <div class="about-stat"><div class="num">100%</div><div class="lbl">Norsk driftet</div></div>
-      <div class="about-stat"><div class="num">EU</div><div class="lbl">Datalagring</div></div>
-      <div class="about-stat"><div class="num">24/7</div><div class="lbl">Tilgjengelighet</div></div>
-      <div class="about-stat"><div class="num">0</div><div class="lbl">Unødvendig kompleksitet</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="logo">ayno<span>.</span></div>
-  <p>© 2025 Ayno · ay.no · post@ay.no</p>
-  <div style="display:flex;gap:16px">
-    <a href="https://sms.ay.no" target="_blank">SMS Gateway</a>
-    <a href="/aktiver" target="_blank">AyMedia</a>
-  </div>
-</footer>
-
-<!-- ══ ADMIN PANEL ═══════════════════════════════════════════════ -->
-<div id="adminPanel">
-  <div class="admin-wrap">
-    <div class="admin-header">
-      <h2>⚙️ Rediger innhold</h2>
-      <div style="display:flex;gap:8px">
-        <button class="admin-close" id="closeAdminBtn">Lukk</button>
+    <!-- Suksess -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
+      <div class="success-title">TV aktivert! 🎉</div>
+      <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
     </div>
 
-    <!-- LOGIN -->
-    <div class="login-bar" id="adminLogin">
-      <h3>🔑 Logg inn for å redigere</h3>
-      <div class="login-row">
-        <div class="form-group"><label>Passord</label><input type="password" id="adminPwd" placeholder="Admin-passord"></div>
-        <button class="admin-save" id="adminLoginBtn">Logg inn</button>
-      </div>
-      <div id="adminStatus"></div>
+    <!-- Steg-indikator -->
+    <div class="steps-bar" id="stepsBar">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-dot pending" id="dot2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-dot pending" id="dot3">3</div>
     </div>
 
-    <!-- REDIGER SEKSJONER (skjult til innlogging) -->
-    <div id="adminContent" style="display:none">
+    <!-- STEG 1: Telefonnummer -->
+    <div id="step1">
+      <div class="step-title">Logg inn</div>
+      <div class="step-sub">Skriv inn mobilnummeret ditt — vi sender deg en bekreftelseskode på SMS.</div>
 
-      <!-- APP-LISTE -->
-      <div class="admin-card">
-        <h3>📱 Apper — nåværende</h3>
-        <div class="app-list-admin" id="adminAppList"></div>
+      <div class="phone-row">
+        <button class="flag-btn" id="countryBtn" onclick="toggleCountry()">🇳🇴 +47</button>
+        <input type="tel" class="input-field" id="phoneInput"
+          placeholder="Mobilnummer" inputmode="numeric"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')">
       </div>
 
-      <!-- LEGG TIL / REDIGER APP -->
-      <div class="admin-card">
-        <h3>➕ Legg til / rediger app</h3>
-        <input type="hidden" id="editingId">
-        <div class="form-row">
-          <div class="form-group"><label>App-navn *</label><input type="text" id="fName" placeholder="F.eks. SMS Gateway"></div>
-          <div class="form-group"><label>Emoji-ikon</label><input type="text" id="fIcon" placeholder="📱" maxlength="2" style="font-size:24px;text-align:center"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Plattform-merke</label>
-            <div class="tag-select" id="tagSelect">
-              <button class="tag-opt" data-val="Android">Android</button>
-              <button class="tag-opt" data-val="iOS">iOS</button>
-              <button class="tag-opt" data-val="Windows">Windows</button>
-              <button class="tag-opt" data-val="macOS">macOS</button>
-              <button class="tag-opt" data-val="Web">Web</button>
-              <button class="tag-opt" data-val="PowerShell">PowerShell</button>
-            </div>
-          </div>
-          <div class="form-group"><label>Versjon</label><input type="text" id="fVersion" placeholder="v1.0"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label>Filstørrelse</label><input type="text" id="fSize" placeholder="F.eks. 8.2 MB"></div>
-          <div class="form-group"><label>Status</label>
-            <select id="fStatus">
-              <option value="download">Tilgjengelig for nedlasting</option>
-              <option value="coming">Kommer snart</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group full" style="margin-bottom:12px"><label>Beskrivelse *</label><textarea id="fDesc" placeholder="Kort beskrivelse av hva appen gjør..."></textarea></div>
-        <div class="form-group full" style="margin-bottom:16px"><label>Nedlastings-URL (GitHub raw link eller direkte URL)</label><input type="url" id="fUrl" placeholder="https://raw.githubusercontent.com/..."></div>
-        <div style="display:flex;gap:10px">
-          <button class="admin-save" id="saveAppBtn">Lagre app</button>
-          <button class="admin-close" id="cancelEditBtn" style="display:none">Avbryt</button>
-        </div>
-        <div id="saveStatus" style="font-size:12px;margin-top:8px;min-height:16px"></div>
+      <!-- Landkode-velger (skjult) -->
+      <div id="countryPicker" class="hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px;margin-bottom:12px;">
+        <div onclick="setCountry('🇳🇴','+47')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇳🇴 Norge +47</div>
+        <div onclick="setCountry('🇸🇪','+46')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇸🇪 Sverige +46</div>
+        <div onclick="setCountry('🇩🇰','+45')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇩🇰 Danmark +45</div>
+        <div onclick="setCountry('🇬🇧','+44')" style="padding:10px 12px;cursor:pointer;border-radius:6px;font-size:14px;" onmouseover="this.style.background='rgba(123,97,255,0.1)'" onmouseout="this.style.background=''">🇬🇧 UK +44</div>
       </div>
 
-      <!-- HERO-TEKST -->
-      <div class="admin-card">
-        <h3>✏️ Rediger hero-tekst</h3>
-        <div class="form-row">
-          <div class="form-group"><label>Fremhevet tekst (i kursiv)</label><input type="text" id="fHeroEm" placeholder="faktisk virker"></div>
-          <div class="form-group"><label>Hero-undertittel</label><input type="text" id="fHeroSub" placeholder="Kort setning..."></div>
-        </div>
-        <button class="admin-save" id="saveHeroBtn">Lagre hero</button>
-      </div>
-
-      <button class="admin-close" style="width:100%;margin-top:8px" id="logoutBtn">Logg ut</button>
+      <button class="btn btn-primary" onclick="sendCode()" id="sendBtn">Send kode på SMS</button>
+      <div class="spinner" id="sendSpinner"></div>
+      <div class="message" id="step1Message"></div>
     </div>
+
+    <!-- STEG 2: SMS-kode -->
+    <div id="step2" class="hidden">
+      <button class="btn-back" onclick="goBack(1)">← Endre nummer</button>
+      <div class="step-title">Bekreft SMS</div>
+      <div class="step-sub" id="step2Sub">Vi har sendt en 6-sifret kode til ditt nummer.</div>
+
+      <div class="countdown" id="countdown"></div>
+
+      <input type="text" class="sms-code-input" id="smsCodeInput"
+        placeholder="000000" maxlength="6" inputmode="numeric"
+        oninput="this.value=this.value.replace(/[^0-9]/g,''); checkSmsCode()">
+
+      <div class="resend-row">
+        <button class="resend-btn" id="resendBtn" onclick="sendCode(true)" disabled>
+          Send kode på nytt
+        </button>
+      </div>
+
+      <button class="btn btn-primary" onclick="verifyCode()" id="verifyBtn" disabled>Bekreft</button>
+      <div class="spinner" id="verifySpinner"></div>
+      <div class="message" id="step2Message"></div>
+    </div>
+
+    <!-- STEG 3: TV-kode -->
+    <div id="step3" class="hidden">
+      <div class="user-badge show" id="userBadge">
+        <div class="user-dot"></div>
+        <span class="user-phone" id="userPhone"></span>
+        <button class="user-change" onclick="goBack(1)">Endre</button>
+      </div>
+
+      <div class="step-title">Aktiver TV</div>
+      <div class="step-sub">Tast inn de 6 tegnene som vises på TV-skjermen din.</div>
+
+      <input type="text" class="tv-code-input" id="tvCodeInput"
+        placeholder="XXX XXX" maxlength="7"
+        oninput="formatTvCode(this)">
+
+      <button class="btn btn-primary" onclick="activateTV()" id="activateBtn" disabled>Aktiver TV</button>
+      <div class="spinner" id="activateSpinner"></div>
+      <div class="message" id="step3Message"></div>
+    </div>
+
   </div>
+  <div class="footer">AyMedia · ay.no</div>
 </div>
 
 <script>
-// ══ DATA ══════════════════════════════════════════════════════════
-var DEFAULT_APPS = [
-  {
-    id: 'sms-gateway',
-    name: 'SMS Gateway',
-    icon: '📡',
-    tag: 'Android',
-    version: 'v5.0',
-    size: '8.2 MB',
-    desc: 'Gjør en Android-telefon om til en SMS-gateway for bedriften. Kobles til Ayno Connect og sender/mottar SMS på vegne av kundene dine.',
-    url: 'https://raw.githubusercontent.com/DITT-REPO/releases/main/sms-gateway.apk',
-    status: 'download'
-  },
-  {
-    id: 'aymedia',
-    name: 'AyMedia',
-    icon: '▶️',
-    tag: 'Android TV',
-    version: 'v1.0',
-    size: '',
-    desc: 'Din private medieserver. Stream egne filmer, serier og bilder til TV-en din — uten abonnement. Kobler seg til din egen PC hjemme via signal.ay.no.',
-    url: '',
-  status: 'activate',
-    activateUrl: 'https://ay.no/aymedia',
-    desktopUrl: 'https://ay.no/aymedia'
+  const SIGNAL_BASE = 'https://signal.ay.no';
+
+  let currentCountryCode = '+47';
+  let currentCountryFlag = '🇳🇴';
+  let authToken = null;
+  let countdownInterval = null;
+  let resendCountdown = 60;
+
+  // Hent TV-kode fra URL
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const kode = params.get('kode');
+    if (kode) {
+      const clean = kode.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      // Lagre til steg 3
+      window._prefillCode = clean.length === 6
+        ? `${clean.substring(0, 3)} ${clean.substring(3)}` : clean;
+    }
+  });
+
+  // Landkode
+  window.toggleCountry = () => {
+    document.getElementById('countryPicker').classList.toggle('hidden');
+  };
+
+  window.setCountry = (flag, code) => {
+    currentCountryFlag = flag;
+    currentCountryCode = code;
+    document.getElementById('countryBtn').textContent = `${flag} ${code}`;
+    document.getElementById('countryPicker').classList.add('hidden');
+  };
+
+  // Steg-navigasjon
+  function goToStep(n) {
+    [1,2,3].forEach(i => {
+      document.getElementById(`step${i}`).classList.toggle('hidden', i !== n);
+      const dot = document.getElementById(`dot${i}`);
+      if (i < n) { dot.className = 'step-dot done'; dot.innerHTML = '✓'; }
+      else if (i === n) { dot.className = 'step-dot active'; dot.textContent = i; }
+      else { dot.className = 'step-dot pending'; dot.textContent = i; }
+    });
+    if (n > 1) document.getElementById('line1').classList.toggle('done', n > 1);
+    if (n > 2) document.getElementById('line2').classList.toggle('done', n > 2);
   }
-];
 
-var ADMIN_PASSWORD = 'ayno2025';
-var adminLoggedIn = false;
-var selectedTag = '';
-var editingId = null;
+  window.goBack = (step) => goToStep(step);
 
-// ══ APPS RENDERING ════════════════════════════════════════════════
-function getApps() {
-  try {
-    var stored = localStorage.getItem('ayno_apps');
-    return stored ? JSON.parse(stored) : DEFAULT_APPS;
-  } catch(e) { return DEFAULT_APPS; }
-}
-
-function saveApps(apps) {
-  localStorage.setItem('ayno_apps', JSON.stringify(apps));
-}
-
-function renderApps() {
-  var apps = getApps();
-  var grid = document.getElementById('appsGrid');
-  if (!apps.length) {
-    grid.innerHTML = '<div class="app-slot"><div class="slot-icon">📦</div><p>Ingen apper ennå</p></div>';
-    return;
-  }
-  grid.innerHTML = apps.map(function(app) {
-    var iconBg = {
-      'Android': 'linear-gradient(135deg,#34d39930,#34d39910)',
-      'Android TV': 'linear-gradient(135deg,#7B61FF30,#4A35CC10)',
-      'iOS': 'linear-gradient(135deg,#60a5fa30,#60a5fa10)',
-      'Windows': 'linear-gradient(135deg,#818cf830,#818cf810)',
-      'macOS': 'linear-gradient(135deg,#f4a26130,#f4a26110)',
-      'Web': 'linear-gradient(135deg,#a78bfa30,#a78bfa10)',
-      'PowerShell': 'linear-gradient(135deg,#38bdf830,#38bdf810)'
-    }[app.tag] || 'linear-gradient(135deg,#6366f130,#6366f110)';
-
-    var dlSection;
-    if (app.status === 'coming') {
-      dlSection = '<div class="app-coming">🔔 Kommer snart</div>';
-    } else if (app.status === 'activate') {
-      dlSection =
-        '<a href="' + (app.activateUrl || '/aktiver') + '" class="app-activate">' +
-          '<div><div class="dl-info">▶ Aktiver TV-en din</div>' +
-          '<div class="dl-sub">Gå til ay.no/aktiver</div></div>' +
-          '<div class="dl-icon">→</div>' +
-        '</a>' +
-        '<a href="' + (app.desktopUrl || '/aktiver') + '" class="app-download" style="margin-top:8px">' +
-          '<div><div class="dl-info">Last ned Desktop-server</div>' +
-          '<div class="dl-sub">Windows · v1.0</div></div>' +
-          '<div class="dl-icon">↓</div>' +
-        '</a>';
-    } else {
-      dlSection =
-        '<a href="' + app.url + '" class="app-download" download>' +
-          '<div><div class="dl-info">Last ned ' + escHtml(app.name) + '</div>' +
-          '<div class="dl-sub">' + (app.tag || '') + (app.version ? ' · ' + app.version : '') + (app.size ? ' · ' + app.size : '') + '</div></div>' +
-          '<div class="dl-icon">↓</div>' +
-        '</a>';
+  // Steg 1: Send SMS
+  window.sendCode = async (isResend = false) => {
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!phone || phone.length < 8) {
+      return showMsg('step1Message', 'Skriv inn et gyldig mobilnummer', 'error');
     }
 
-    return '<div class="app-card">' +
-      '<div class="app-icon" style="background:' + iconBg + '">' + (app.icon || '📦') + '</div>' +
-      (app.tag ? '<div class="app-tag">' + escHtml(app.tag) + (app.version ? ' · ' + escHtml(app.version) : '') + '</div>' : '') +
-      '<div class="app-name">' + escHtml(app.name) + '</div>' +
-      '<div class="app-desc">' + escHtml(app.desc) + '</div>' +
-      (app.size ? '<div class="app-meta"><span class="meta-chip">📦 ' + escHtml(app.size) + '</span></div>' : '') +
-      dlSection +
-    '</div>';
-  }).join('') +
-  '<div class="app-slot"><div class="slot-icon">+</div><p>Flere apper på vei</p></div>';
-}
+    const fullPhone = currentCountryCode + phone;
+    window._currentPhone = fullPhone;
 
-function escHtml(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
+    setLoading('send', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/auth/send-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: fullPhone })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Feil ved sending');
 
-// ══ ADMIN PANEL ═══════════════════════════════════════════════════
-document.getElementById('openAdminBtn').addEventListener('click', function(e) {
-  e.preventDefault();
-  document.getElementById('adminPanel').style.display = 'block';
-  document.body.style.overflow = 'hidden';
-  if (adminLoggedIn) { renderAdminAppList(); loadHeroForm(); }
-});
+      document.getElementById('step2Sub').textContent =
+        `Vi har sendt en 6-sifret kode til ${fullPhone}`;
 
-document.getElementById('closeAdminBtn').addEventListener('click', closeAdmin);
+      goToStep(2);
+      startResendCountdown();
 
-function closeAdmin() {
-  document.getElementById('adminPanel').style.display = 'none';
-  document.body.style.overflow = '';
-}
-
-document.getElementById('adminLoginBtn').addEventListener('click', function() {
-  var pwd = document.getElementById('adminPwd').value;
-  var st = document.getElementById('adminStatus');
-  if (pwd === ADMIN_PASSWORD) {
-    adminLoggedIn = true;
-    document.getElementById('adminLogin').style.display = 'none';
-    document.getElementById('adminContent').style.display = 'block';
-    renderAdminAppList();
-    loadHeroForm();
-    st.textContent = '';
-  } else {
-    st.style.color = '#f87171'; st.textContent = '✕ Feil passord';
-  }
-});
-document.getElementById('adminPwd').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
-});
-
-document.getElementById('logoutBtn').addEventListener('click', function() {
-  adminLoggedIn = false;
-  document.getElementById('adminLogin').style.display = 'block';
-  document.getElementById('adminContent').style.display = 'none';
-  document.getElementById('adminPwd').value = '';
-});
-
-document.querySelectorAll('.tag-opt').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.tag-opt').forEach(function(b) { b.classList.remove('sel'); });
-    this.classList.add('sel');
-    selectedTag = this.getAttribute('data-val');
-  });
-});
-
-function renderAdminAppList() {
-  var apps = getApps();
-  var el = document.getElementById('adminAppList');
-  if (!apps.length) { el.innerHTML = '<div style="color:#475569;font-size:13px;padding:8px">Ingen apper ennå.</div>'; return; }
-  el.innerHTML = apps.map(function(app) {
-    return '<div class="app-item-admin">' +
-      '<div style="font-size:20px">' + (app.icon||'📦') + '</div>' +
-      '<div style="flex:1"><div class="aname">' + escHtml(app.name) + '</div>' +
-      '<div class="aslug">' + (app.tag||'') + (app.version?' · '+app.version:'') + (app.status==='coming'?' · Kommer snart':'') + '</div></div>' +
-      '<button class="edit-btn" onclick="startEdit(\'' + app.id + '\')">✏️ Rediger</button>' +
-      '<button class="del-btn" onclick="deleteApp(\'' + app.id + '\')">Slett</button>' +
-    '</div>';
-  }).join('');
-}
-
-function startEdit(id) {
-  var apps = getApps();
-  var app = apps.find(function(a) { return a.id === id; });
-  if (!app) return;
-  editingId = id;
-  document.getElementById('editingId').value = id;
-  document.getElementById('fName').value = app.name || '';
-  document.getElementById('fIcon').value = app.icon || '';
-  document.getElementById('fVersion').value = app.version || '';
-  document.getElementById('fSize').value = app.size || '';
-  document.getElementById('fDesc').value = app.desc || '';
-  document.getElementById('fUrl').value = app.url || '';
-  document.getElementById('fStatus').value = app.status === 'activate' ? 'coming' : (app.status || 'download');
-  selectedTag = app.tag || '';
-  document.querySelectorAll('.tag-opt').forEach(function(b) {
-    b.classList.toggle('sel', b.getAttribute('data-val') === selectedTag);
-  });
-  document.getElementById('cancelEditBtn').style.display = '';
-  document.getElementById('saveStatus').textContent = '';
-  document.querySelector('.admin-card:nth-of-type(2) h3').textContent = '✏️ Rediger — ' + app.name;
-  document.getElementById('saveAppBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-document.getElementById('cancelEditBtn').addEventListener('click', function() {
-  editingId = null;
-  document.getElementById('editingId').value = '';
-  ['fName','fIcon','fVersion','fSize','fDesc','fUrl'].forEach(function(id) { document.getElementById(id).value = ''; });
-  document.getElementById('fStatus').value = 'download';
-  document.querySelectorAll('.tag-opt').forEach(function(b) { b.classList.remove('sel'); });
-  selectedTag = '';
-  this.style.display = 'none';
-  document.querySelector('.admin-card:nth-of-type(2) h3').textContent = '➕ Legg til / rediger app';
-});
-
-document.getElementById('saveAppBtn').addEventListener('click', function() {
-  var name = document.getElementById('fName').value.trim();
-  var desc = document.getElementById('fDesc').value.trim();
-  var st = document.getElementById('saveStatus');
-  if (!name) { st.style.color='#f87171'; st.textContent='✕ Navn er påkrevd'; return; }
-  var apps = getApps();
-  var newApp = {
-    id: editingId || ('app-' + Date.now()),
-    name: name,
-    icon: document.getElementById('fIcon').value.trim() || '📦',
-    tag: selectedTag,
-    version: document.getElementById('fVersion').value.trim(),
-    size: document.getElementById('fSize').value.trim(),
-    desc: desc,
-    url: document.getElementById('fUrl').value.trim(),
-    status: document.getElementById('fStatus').value
+      if (isResend) {
+        document.getElementById('smsCodeInput').value = '';
+        showMsg('step2Message', 'Ny kode sendt!', 'success');
+      }
+    } catch (e) {
+      showMsg('step1Message', e.message, 'error');
+    } finally {
+      setLoading('send', false);
+    }
   };
-  if (editingId) {
-    var idx = apps.findIndex(function(a) { return a.id === editingId; });
-    if (idx !== -1) apps[idx] = newApp;
-  } else {
-    apps.push(newApp);
+
+  // Nedtelling for ny kode
+  function startResendCountdown() {
+    resendCountdown = 60;
+    const resendBtn = document.getElementById('resendBtn');
+    const countdownEl = document.getElementById('countdown');
+    resendBtn.disabled = true;
+
+    clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+      resendCountdown--;
+      countdownEl.innerHTML = `Send ny kode om <span>${resendCountdown}s</span>`;
+      if (resendCountdown <= 0) {
+        clearInterval(countdownInterval);
+        countdownEl.textContent = '';
+        resendBtn.disabled = false;
+      }
+    }, 1000);
   }
-  saveApps(apps);
-  renderApps();
-  renderAdminAppList();
-  st.style.color = '#34d399'; st.textContent = '✓ Lagret!';
-  document.getElementById('cancelEditBtn').click();
-  setTimeout(function() { st.textContent = ''; }, 3000);
-});
 
-function deleteApp(id) {
-  if (!confirm('Slett denne appen?')) return;
-  var apps = getApps().filter(function(a) { return a.id !== id; });
-  saveApps(apps);
-  renderApps();
-  renderAdminAppList();
-}
+  function checkSmsCode() {
+    const val = document.getElementById('smsCodeInput').value;
+    document.getElementById('verifyBtn').disabled = val.length !== 6;
+  }
 
-function loadHeroForm() {
-  try {
-    var hero = JSON.parse(localStorage.getItem('ayno_hero') || '{}');
-    document.getElementById('fHeroEm').value = hero.em || 'faktisk virker';
-    document.getElementById('fHeroSub').value = hero.sub || '';
-  } catch(e) {}
-}
+  // Steg 2: Verifiser kode
+  window.verifyCode = async () => {
+    const code = document.getElementById('smsCodeInput').value.trim();
+    if (code.length !== 6) return showMsg('step2Message', 'Skriv inn 6-sifret kode', 'error');
 
-document.getElementById('saveHeroBtn').addEventListener('click', function() {
-  var em = document.getElementById('fHeroEm').value.trim();
-  var sub = document.getElementById('fHeroSub').value.trim();
-  localStorage.setItem('ayno_hero', JSON.stringify({ em: em, sub: sub }));
-  applyHero();
-  this.textContent = '✓ Lagret!'; var btn = this;
-  setTimeout(function() { btn.textContent = 'Lagre hero'; }, 2000);
-});
+    setLoading('verify', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/auth/verify-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: window._currentPhone, code })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Feil kode');
 
-function applyHero() {
-  try {
-    var hero = JSON.parse(localStorage.getItem('ayno_hero') || '{}');
-    if (hero.em) document.querySelector('.hero h1 em').textContent = hero.em;
-    if (hero.sub) document.querySelector('.hero p').textContent = hero.sub;
-  } catch(e) {}
-}
+      authToken = data.token;
+      clearInterval(countdownInterval);
 
-// ══ INIT ═══════════════════════════════════════════════════════════
-renderApps();
-applyHero();
+      document.getElementById('userPhone').textContent = window._currentPhone;
+      goToStep(3);
+
+      // Fyll inn TV-kode om den kom fra QR
+      if (window._prefillCode) {
+        document.getElementById('tvCodeInput').value = window._prefillCode;
+        checkTvCode();
+      }
+    } catch (e) {
+      showMsg('step2Message', e.message, 'error');
+    } finally {
+      setLoading('verify', false);
+    }
+  };
+
+  // TV-kode formatering
+  window.formatTvCode = (input) => {
+    let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (val.length > 3) val = val.substring(0, 3) + ' ' + val.substring(3, 6);
+    input.value = val;
+    checkTvCode();
+  };
+
+  function checkTvCode() {
+    const val = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
+    document.getElementById('activateBtn').disabled = val.length !== 6;
+  }
+
+  // Steg 3: Aktiver TV
+  window.activateTV = async () => {
+    const code = document.getElementById('tvCodeInput').value.replace(/\s/g, '');
+    if (code.length !== 6) return showMsg('step3Message', 'Skriv inn 6-tegns kode', 'error');
+    if (!authToken) return showMsg('step3Message', 'Logg inn på nytt', 'error');
+
+    setLoading('activate', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/activate-phone`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, token: authToken })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Aktivering feilet');
+
+      document.querySelector('.card').innerHTML = `
+        <div class="success-overlay show">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="success-title">TV aktivert! 🎉</div>
+          <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
+        </div>
+      `;
+    } catch (e) {
+      showMsg('step3Message', e.message, 'error');
+    } finally {
+      setLoading('activate', false);
+    }
+  };
+
+  // Enter-tast
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (!document.getElementById('step1').classList.contains('hidden')) { sendCode(); return; }
+    if (!document.getElementById('step2').classList.contains('hidden')) { verifyCode(); return; }
+    if (!document.getElementById('step3').classList.contains('hidden')) { activateTV(); return; }
+  });
+
+  function setLoading(type, loading) {
+    const map = {
+      send: ['sendBtn', 'sendSpinner'],
+      verify: ['verifyBtn', 'verifySpinner'],
+      activate: ['activateBtn', 'activateSpinner']
+    };
+    const [btnId, spinnerId] = map[type];
+    document.getElementById(btnId).style.display = loading ? 'none' : 'block';
+    document.getElementById(spinnerId).style.display = loading ? 'block' : 'none';
+  }
+
+  function showMsg(elId, text, type) {
+    const el = document.getElementById(elId);
+    el.textContent = text;
+    el.className = `message ${type}`;
+  }
 </script>
+
 </body>
 </html>
