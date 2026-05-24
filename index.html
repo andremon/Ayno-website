@@ -77,6 +77,13 @@ nav a:hover{color:var(--text);background:var(--border)}
 .app-download .dl-icon{font-size:18px;flex-shrink:0}
 .app-coming{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff04;border:1px dashed var(--border);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--text3)}
 
+/* ── AYMEDIA AKTIVER-KNAPP ── */
+.app-activate{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#7B61FF15,#4A35CC10);border:1px solid #7B61FF40;border-radius:10px;padding:12px 16px;text-decoration:none;color:#c4b5fd;transition:all .2s;margin-top:8px}
+.app-activate:hover{background:linear-gradient(135deg,#7B61FF25,#4A35CC20);border-color:#7B61FF80;color:#a78bfa;transform:translateY(-1px)}
+.app-activate .dl-info{font-size:13px;font-weight:500}
+.app-activate .dl-sub{font-size:11px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+.app-activate .dl-icon{font-size:16px;flex-shrink:0}
+
 /* ── EMPTY SLOT ── */
 .app-slot{background:transparent;border:1px dashed #ffffff0a;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;opacity:.4}
 .app-slot .slot-icon{font-size:28px;margin-bottom:10px;opacity:.4}
@@ -199,6 +206,7 @@ footer a{color:var(--text3);text-decoration:none;font-size:12px}.footer a:hover{
   <p>© 2025 Ayno · ay.no · post@ay.no</p>
   <div style="display:flex;gap:16px">
     <a href="https://sms.ay.no" target="_blank">SMS Gateway</a>
+    <a href="/aktiver" target="_blank">AyMedia</a>
   </div>
 </footer>
 
@@ -287,8 +295,6 @@ footer a{color:var(--text3);text-decoration:none;font-size:12px}.footer a:hover{
 
 <script>
 // ══ DATA ══════════════════════════════════════════════════════════
-// Standard apps — rediger disse direkte i koden
-// eller via admin-panelet (lagres i localStorage)
 var DEFAULT_APPS = [
   {
     id: 'sms-gateway',
@@ -300,10 +306,23 @@ var DEFAULT_APPS = [
     desc: 'Gjør en Android-telefon om til en SMS-gateway for bedriften. Kobles til Ayno Connect og sender/mottar SMS på vegne av kundene dine.',
     url: 'https://raw.githubusercontent.com/DITT-REPO/releases/main/sms-gateway.apk',
     status: 'download'
+  },
+  {
+    id: 'aymedia',
+    name: 'AyMedia',
+    icon: '▶️',
+    tag: 'Android TV',
+    version: 'v1.0',
+    size: '',
+    desc: 'Din private medieserver. Stream egne filmer, serier og bilder til TV-en din — uten abonnement. Kobler seg til din egen PC hjemme via signal.ay.no.',
+    url: '',
+    status: 'activate',
+    activateUrl: 'https://ay.no/aktiver',
+    desktopUrl: 'https://ay.no/aktiver'
   }
 ];
 
-var ADMIN_PASSWORD = 'ayno2025'; // Endre dette
+var ADMIN_PASSWORD = 'ayno2025';
 var adminLoggedIn = false;
 var selectedTag = '';
 var editingId = null;
@@ -330,6 +349,7 @@ function renderApps() {
   grid.innerHTML = apps.map(function(app) {
     var iconBg = {
       'Android': 'linear-gradient(135deg,#34d39930,#34d39910)',
+      'Android TV': 'linear-gradient(135deg,#7B61FF30,#4A35CC10)',
       'iOS': 'linear-gradient(135deg,#60a5fa30,#60a5fa10)',
       'Windows': 'linear-gradient(135deg,#818cf830,#818cf810)',
       'macOS': 'linear-gradient(135deg,#f4a26130,#f4a26110)',
@@ -337,13 +357,29 @@ function renderApps() {
       'PowerShell': 'linear-gradient(135deg,#38bdf830,#38bdf810)'
     }[app.tag] || 'linear-gradient(135deg,#6366f130,#6366f110)';
 
-    var dlSection = app.status === 'coming'
-      ? '<div class="app-coming">🔔 Kommer snart</div>'
-      : '<a href="' + app.url + '" class="app-download" download>' +
+    var dlSection;
+    if (app.status === 'coming') {
+      dlSection = '<div class="app-coming">🔔 Kommer snart</div>';
+    } else if (app.status === 'activate') {
+      dlSection =
+        '<a href="' + (app.activateUrl || '/aktiver') + '" class="app-activate">' +
+          '<div><div class="dl-info">▶ Aktiver TV-en din</div>' +
+          '<div class="dl-sub">Gå til ay.no/aktiver</div></div>' +
+          '<div class="dl-icon">→</div>' +
+        '</a>' +
+        '<a href="' + (app.desktopUrl || '/aktiver') + '" class="app-download" style="margin-top:8px">' +
+          '<div><div class="dl-info">Last ned Desktop-server</div>' +
+          '<div class="dl-sub">Windows · v1.0</div></div>' +
+          '<div class="dl-icon">↓</div>' +
+        '</a>';
+    } else {
+      dlSection =
+        '<a href="' + app.url + '" class="app-download" download>' +
           '<div><div class="dl-info">Last ned ' + escHtml(app.name) + '</div>' +
           '<div class="dl-sub">' + (app.tag || '') + (app.version ? ' · ' + app.version : '') + (app.size ? ' · ' + app.size : '') + '</div></div>' +
           '<div class="dl-icon">↓</div>' +
         '</a>';
+    }
 
     return '<div class="app-card">' +
       '<div class="app-icon" style="background:' + iconBg + '">' + (app.icon || '📦') + '</div>' +
@@ -354,7 +390,6 @@ function renderApps() {
       dlSection +
     '</div>';
   }).join('') +
-  // Tom plass-slot
   '<div class="app-slot"><div class="slot-icon">+</div><p>Flere apper på vei</p></div>';
 }
 
@@ -402,7 +437,6 @@ document.getElementById('logoutBtn').addEventListener('click', function() {
   document.getElementById('adminPwd').value = '';
 });
 
-// Tag select
 document.querySelectorAll('.tag-opt').forEach(function(btn) {
   btn.addEventListener('click', function() {
     document.querySelectorAll('.tag-opt').forEach(function(b) { b.classList.remove('sel'); });
@@ -438,7 +472,7 @@ function startEdit(id) {
   document.getElementById('fSize').value = app.size || '';
   document.getElementById('fDesc').value = app.desc || '';
   document.getElementById('fUrl').value = app.url || '';
-  document.getElementById('fStatus').value = app.status || 'download';
+  document.getElementById('fStatus').value = app.status === 'activate' ? 'coming' : (app.status || 'download');
   selectedTag = app.tag || '';
   document.querySelectorAll('.tag-opt').forEach(function(b) {
     b.classList.toggle('sel', b.getAttribute('data-val') === selectedTag);
@@ -499,7 +533,6 @@ function deleteApp(id) {
   renderAdminAppList();
 }
 
-// Hero-redigering
 function loadHeroForm() {
   try {
     var hero = JSON.parse(localStorage.getItem('ayno_hero') || '{}');
