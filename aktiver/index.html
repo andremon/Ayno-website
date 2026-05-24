@@ -11,7 +11,6 @@
       --surface: #0F0F1A;
       --border: rgba(123, 97, 255, 0.15);
       --accent: #7B61FF;
-      --accent2: #00D4FF;
       --text: #F0EEFF;
       --muted: rgba(240, 238, 255, 0.4);
       --success: #00E5A0;
@@ -33,7 +32,6 @@
       position: relative;
     }
 
-    /* Bakgrunn */
     body::before {
       content: '';
       position: fixed;
@@ -44,7 +42,6 @@
       pointer-events: none;
     }
 
-    /* Grid-mønster */
     body::after {
       content: '';
       position: fixed;
@@ -64,18 +61,16 @@
       z-index: 1;
     }
 
-    /* Logo */
     .logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
       justify-content: center;
     }
 
     .logo-icon {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       background: linear-gradient(135deg, #7B61FF, #4A35CC);
       border-radius: 10px;
       display: flex;
@@ -90,15 +85,13 @@
       font-family: 'Syne', sans-serif;
       font-size: 20px;
       font-weight: 700;
-      color: var(--text);
     }
 
-    /* Kort */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 36px;
+      padding: 32px;
       position: relative;
       overflow: hidden;
     }
@@ -113,30 +106,47 @@
 
     .card-title {
       font-family: 'Syne', sans-serif;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      color: var(--text);
       margin-bottom: 6px;
-      line-height: 1.2;
     }
 
     .card-subtitle {
       font-size: 14px;
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       line-height: 1.6;
     }
 
-    /* Steg */
-    .steps {
+    /* Tabs */
+    .tabs {
       display: flex;
-      flex-direction: column;
       gap: 0;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 4px;
     }
 
-    /* Auth-seksjon */
-    .auth-section { margin-bottom: 24px; }
+    .tab {
+      flex: 1;
+      padding: 9px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+      color: var(--muted);
+      border: none;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+    }
 
     .section-label {
       font-size: 11px;
@@ -144,14 +154,14 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .input-field {
@@ -168,17 +178,9 @@
     }
 
     .input-field::placeholder { color: var(--muted); }
-
     .input-field:focus {
       border-color: var(--accent);
       background: rgba(123,97,255,0.05);
-    }
-
-    /* Kode-felt */
-    .code-section { margin-bottom: 24px; }
-
-    .code-input-wrapper {
-      position: relative;
     }
 
     .code-input {
@@ -196,6 +198,7 @@
       text-transform: uppercase;
       outline: none;
       transition: all 0.2s;
+      margin-bottom: 14px;
     }
 
     .code-input::placeholder {
@@ -210,18 +213,16 @@
       box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
     }
 
-    /* Knapper */
     .btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border-radius: 12px;
       border: none;
       font-family: 'Syne', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
-      letter-spacing: 0.5px;
     }
 
     .btn-primary {
@@ -235,30 +236,23 @@
       box-shadow: 0 8px 28px rgba(123,97,255,0.4);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin: 20px 0;
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.08);
-      font-size: 14px;
-      margin-top: 8px;
-    }
-
-    .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-
-    /* Melding */
     .message {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 10px;
-      font-size: 14px;
-      margin-top: 16px;
+      font-size: 13px;
+      margin-top: 14px;
       display: none;
       align-items: center;
       gap: 8px;
+      line-height: 1.5;
     }
 
     .message.success {
@@ -275,7 +269,6 @@
       display: flex;
     }
 
-    /* Spinner */
     .spinner {
       width: 18px; height: 18px;
       border: 2px solid rgba(255,255,255,0.2);
@@ -288,7 +281,6 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Innlogget-visning */
     .user-badge {
       display: none;
       align-items: center;
@@ -301,35 +293,17 @@
     }
 
     .user-badge.show { display: flex; }
-
-    .user-dot {
-      width: 8px; height: 8px;
-      background: var(--success);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
+    .user-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; flex-shrink: 0; }
     .user-email { font-size: 13px; color: var(--success); flex: 1; }
-
-    .user-logout {
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: 'DM Sans', sans-serif;
-      padding: 0;
-    }
-
+    .user-logout { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
     .user-logout:hover { color: var(--text); }
 
-    /* Suksess-overlay */
     .success-overlay {
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 20px 0;
+      padding: 16px 0;
     }
 
     .success-overlay.show { display: flex; }
@@ -342,7 +316,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
@@ -361,29 +335,26 @@
 
     .success-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
-    /* Skjul/vis seksjoner */
     .hidden { display: none !important; }
 
-    /* Divider */
-    .divider {
-      height: 1px;
-      background: rgba(255,255,255,0.05);
-      margin: 20px 0;
-    }
-
-    /* Footer */
     .footer {
       text-align: center;
-      margin-top: 24px;
+      margin-top: 20px;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .password-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: -6px;
+      padding-left: 4px;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- Logo -->
   <div class="logo">
     <div class="logo-icon">
       <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -391,10 +362,9 @@
     <span class="logo-text">AyMedia</span>
   </div>
 
-  <!-- Kort -->
   <div class="card">
 
-    <!-- Suksess-visning (skjult til aktivering) -->
+    <!-- Suksess -->
     <div class="success-overlay" id="successOverlay">
       <div class="success-icon">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -408,7 +378,7 @@
     <!-- Hovedinnhold -->
     <div id="mainContent">
       <div class="card-title">Aktiver din enhet</div>
-      <div class="card-subtitle">Logg inn og tast inn koden som vises på TV-en din.</div>
+      <div class="card-subtitle">Logg inn eller opprett konto, og tast inn koden som vises på TV-en.</div>
 
       <!-- Innlogget-badge -->
       <div class="user-badge" id="userBadge">
@@ -417,64 +387,87 @@
         <button class="user-logout" onclick="signOut()">Logg ut</button>
       </div>
 
-      <!-- Innlogging (vises når ikke innlogget) -->
+      <!-- Auth-seksjon -->
       <div id="authSection">
-        <div class="section-label">Logg inn</div>
-        <div class="input-group">
-          <input type="email" class="input-field" id="emailInput" placeholder="E-post" autocomplete="email">
-          <input type="password" class="input-field" id="passInput" placeholder="Passord" autocomplete="current-password">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" id="tabLogin" onclick="switchTab('login')">Logg inn</button>
+          <button class="tab" id="tabRegister" onclick="switchTab('register')">Opprett konto</button>
         </div>
-        <button class="btn btn-primary" onclick="signIn()" id="loginBtn">Logg inn</button>
-        <div class="spinner" id="loginSpinner"></div>
+
+        <!-- Innlogging -->
+        <div id="loginForm">
+          <div class="input-group">
+            <input type="email" class="input-field" id="loginEmail" placeholder="E-post" autocomplete="email">
+            <input type="password" class="input-field" id="loginPass" placeholder="Passord" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary" onclick="signIn()" id="loginBtn">Logg inn</button>
+          <div class="spinner" id="loginSpinner"></div>
+        </div>
+
+        <!-- Registrering -->
+        <div id="registerForm" class="hidden">
+          <div class="input-group">
+            <input type="email" class="input-field" id="regEmail" placeholder="E-post" autocomplete="email">
+            <input type="password" class="input-field" id="regPass" placeholder="Passord (min. 6 tegn)" autocomplete="new-password">
+            <input type="password" class="input-field" id="regPass2" placeholder="Bekreft passord" autocomplete="new-password">
+          </div>
+          <button class="btn btn-primary" onclick="register()" id="registerBtn">Opprett konto</button>
+          <div class="spinner" id="registerSpinner"></div>
+        </div>
+
+        <div class="message" id="authMessage"></div>
       </div>
 
       <div class="divider"></div>
 
-      <!-- Kode-seksjon -->
-      <div class="code-section">
-        <div class="section-label">Aktiveringskode</div>
+      <!-- Kode -->
+      <div id="codeSection">
+        <div class="section-label">Aktiveringskode fra TV</div>
         <input type="text" class="code-input" id="codeInput"
           placeholder="XXX XXX" maxlength="7"
           oninput="formatCode(this)">
+        <button class="btn btn-primary" onclick="activate()" id="activateBtn" disabled>
+          Aktiver TV
+        </button>
+        <div class="spinner" id="activateSpinner"></div>
+        <div class="message" id="activateMessage"></div>
       </div>
-
-      <!-- Aktiver-knapp -->
-      <button class="btn btn-primary" onclick="activate()" id="activateBtn" disabled>
-        Aktiver TV
-      </button>
-      <div class="spinner" id="activateSpinner"></div>
-
-      <!-- Melding -->
-      <div class="message" id="message"></div>
     </div>
   </div>
 
   <div class="footer">AyMedia · ay.no</div>
 </div>
 
-<!-- Firebase -->
-<script type="module">
+<script>
   const FIREBASE_API_KEY = 'AIzaSyDmqMK8vnwjQObOZowg845iiXLTlCqI5Lk';
   const SIGNAL_BASE = 'https://signal.ay.no';
 
   let currentUser = null;
   let idToken = null;
 
-  // Hent kode fra URL (?kode=XXXXXX)
+  // Hent kode fra URL
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const kode = params.get('kode');
     if (kode) {
       const clean = kode.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const formatted = clean.length === 6
-        ? `${clean.substring(0, 3)} ${clean.substring(3)}`
-        : clean;
-      document.getElementById('codeInput').value = formatted;
+      document.getElementById('codeInput').value = clean.length === 6
+        ? `${clean.substring(0, 3)} ${clean.substring(3)}` : clean;
       checkActivateReady();
     }
   });
 
-  // Formater kode mens bruker skriver
+  // Tab-bytte
+  window.switchTab = (tab) => {
+    const isLogin = tab === 'login';
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+    document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+    document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+    document.getElementById('authMessage').className = 'message';
+  };
+
   window.formatCode = (input) => {
     let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (val.length > 3) val = val.substring(0, 3) + ' ' + val.substring(3, 6);
@@ -484,60 +477,86 @@
 
   function checkActivateReady() {
     const code = document.getElementById('codeInput').value.replace(/\s/g, '');
-    const btn = document.getElementById('activateBtn');
-    btn.disabled = !(currentUser && code.length === 6);
+    document.getElementById('activateBtn').disabled = !(currentUser && code.length === 6);
+  }
+
+  function setAuthState(uid, email, token) {
+    currentUser = uid;
+    idToken = token;
+    document.getElementById('authSection').classList.add('hidden');
+    document.getElementById('userBadge').classList.add('show');
+    document.getElementById('userEmail').textContent = email;
+    checkActivateReady();
   }
 
   // Innlogging
   window.signIn = async () => {
-    const email = document.getElementById('emailInput').value.trim();
-    const pass = document.getElementById('passInput').value;
-    if (!email || !pass) return showMessage('Fyll inn e-post og passord', 'error');
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!email || !pass) return showAuthMsg('Fyll inn e-post og passord', 'error');
 
     setLoading('login', true);
     try {
       const res = await fetch(
         `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password: pass, returnSecureToken: true })
-        }
+        { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pass, returnSecureToken: true }) }
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || 'Innlogging feilet');
-
-      currentUser = data.localId;
-      idToken = data.idToken;
-
-      document.getElementById('authSection').classList.add('hidden');
-      document.getElementById('userBadge').classList.add('show');
-      document.getElementById('userEmail').textContent = email;
-      checkActivateReady();
+      setAuthState(data.localId, email, data.idToken);
     } catch (e) {
-      showMessage(e.message === 'INVALID_LOGIN_CREDENTIALS'
-        ? 'Feil e-post eller passord' : e.message, 'error');
-    } finally {
-      setLoading('login', false);
-    }
+      const msg = e.message === 'INVALID_LOGIN_CREDENTIALS'
+        ? 'Feil e-post eller passord' : e.message;
+      showAuthMsg(msg, 'error');
+    } finally { setLoading('login', false); }
   };
 
-  // Logg ut
+  // Registrering
+  window.register = async () => {
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+
+    if (!email || !pass) return showAuthMsg('Fyll inn e-post og passord', 'error');
+    if (pass.length < 6) return showAuthMsg('Passordet må være minst 6 tegn', 'error');
+    if (pass !== pass2) return showAuthMsg('Passordene er ikke like', 'error');
+
+    setLoading('register', true);
+    try {
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_API_KEY}`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pass, returnSecureToken: true }) }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Registrering feilet');
+      setAuthState(data.localId, email, data.idToken);
+      showAuthMsg('Konto opprettet! Du er nå innlogget.', 'success');
+    } catch (e) {
+      const msg = e.message === 'EMAIL_EXISTS'
+        ? 'E-posten er allerede registrert — logg inn i stedet'
+        : e.message === 'WEAK_PASSWORD : Password should be at least 6 characters'
+        ? 'Passordet må være minst 6 tegn'
+        : e.message;
+      showAuthMsg(msg, 'error');
+    } finally { setLoading('register', false); }
+  };
+
   window.signOut = () => {
-    currentUser = null;
-    idToken = null;
+    currentUser = null; idToken = null;
     document.getElementById('authSection').classList.remove('hidden');
     document.getElementById('userBadge').classList.remove('show');
     document.getElementById('userEmail').textContent = '';
     document.getElementById('activateBtn').disabled = true;
-    hideMessage();
+    document.getElementById('authMessage').className = 'message';
   };
 
   // Aktiver
   window.activate = async () => {
     const code = document.getElementById('codeInput').value.replace(/\s/g, '');
-    if (code.length !== 6) return showMessage('Skriv inn 6-tegns kode', 'error');
-    if (!idToken) return showMessage('Logg inn først', 'error');
+    if (code.length !== 6) return showActivateMsg('Skriv inn 6-tegns kode', 'error');
+    if (!idToken) return showActivateMsg('Logg inn først', 'error');
 
     setLoading('activate', true);
     try {
@@ -548,43 +567,38 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Aktivering feilet');
-
-      // Suksess!
       document.getElementById('mainContent').classList.add('hidden');
       document.getElementById('successOverlay').classList.add('show');
     } catch (e) {
-      showMessage(e.message, 'error');
-    } finally {
-      setLoading('activate', false);
-    }
+      showActivateMsg(e.message, 'error');
+    } finally { setLoading('activate', false); }
   };
 
   // Enter-tast
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      if (currentUser) activate();
-      else window.signIn();
-    }
+    if (e.key !== 'Enter') return;
+    if (currentUser) { activate(); return; }
+    const isRegister = !document.getElementById('registerForm').classList.contains('hidden');
+    if (isRegister) register(); else signIn();
   });
 
   function setLoading(type, loading) {
-    if (type === 'login') {
-      document.getElementById('loginBtn').style.display = loading ? 'none' : 'block';
-      document.getElementById('loginSpinner').style.display = loading ? 'block' : 'none';
-    } else {
-      document.getElementById('activateBtn').style.display = loading ? 'none' : 'block';
-      document.getElementById('activateSpinner').style.display = loading ? 'block' : 'none';
-    }
+    const btnId = type === 'login' ? 'loginBtn' : type === 'register' ? 'registerBtn' : 'activateBtn';
+    const spinnerId = type === 'login' ? 'loginSpinner' : type === 'register' ? 'registerSpinner' : 'activateSpinner';
+    document.getElementById(btnId).style.display = loading ? 'none' : 'block';
+    document.getElementById(spinnerId).style.display = loading ? 'block' : 'none';
   }
 
-  function showMessage(text, type) {
-    const el = document.getElementById('message');
+  function showAuthMsg(text, type) {
+    const el = document.getElementById('authMessage');
     el.textContent = text;
     el.className = `message ${type}`;
   }
 
-  function hideMessage() {
-    document.getElementById('message').className = 'message';
+  function showActivateMsg(text, type) {
+    const el = document.getElementById('activateMessage');
+    el.textContent = text;
+    el.className = `message ${type}`;
   }
 </script>
 
