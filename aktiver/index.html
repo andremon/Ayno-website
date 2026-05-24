@@ -1,1 +1,592 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyMedia — Aktiver din enhet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070F;
+      --surface: #0F0F1A;
+      --border: rgba(123, 97, 255, 0.15);
+      --accent: #7B61FF;
+      --accent2: #00D4FF;
+      --text: #F0EEFF;
+      --muted: rgba(240, 238, 255, 0.4);
+      --success: #00E5A0;
+      --error: #FF4D6D;
+    }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Bakgrunn */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(123,97,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Grid-mønster */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(123,97,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123,97,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #7B61FF, #4A35CC);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(123,97,255,0.4);
+    }
+
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Kort */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* Steg */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+
+    /* Auth-seksjon */
+    .auth-section { margin-bottom: 24px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-field::placeholder { color: var(--muted); }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      background: rgba(123,97,255,0.05);
+    }
+
+    /* Kode-felt */
+    .code-section { margin-bottom: 24px; }
+
+    .code-input-wrapper {
+      position: relative;
+    }
+
+    .code-input {
+      width: 100%;
+      background: rgba(123,97,255,0.06);
+      border: 1px solid rgba(123,97,255,0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .code-input::placeholder {
+      color: rgba(123,97,255,0.25);
+      letter-spacing: 4px;
+      font-size: 20px;
+    }
+
+    .code-input:focus {
+      border-color: var(--accent);
+      background: rgba(123,97,255,0.1);
+      box-shadow: 0 0 0 3px rgba(123,97,255,0.1);
+    }
+
+    /* Knapper */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7B61FF, #4A35CC);
+      color: white;
+      box-shadow: 0 4px 20px rgba(123,97,255,0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(123,97,255,0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    /* Melding */
+    .message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-top: 16px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .message.success {
+      background: rgba(0,229,160,0.1);
+      border: 1px solid rgba(0,229,160,0.2);
+      color: var(--success);
+      display: flex;
+    }
+
+    .message.error {
+      background: rgba(255,77,109,0.1);
+      border: 1px solid rgba(255,77,109,0.2);
+      color: var(--error);
+      display: flex;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+      margin: 0 auto;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Innlogget-visning */
+    .user-badge {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.15);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .user-badge.show { display: flex; }
+
+    .user-dot {
+      width: 8px; height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .user-email { font-size: 13px; color: var(--success); flex: 1; }
+
+    .user-logout {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      padding: 0;
+    }
+
+    .user-logout:hover { color: var(--text); }
+
+    /* Suksess-overlay */
+    .success-overlay {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .success-overlay.show { display: flex; }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: rgba(0,229,160,0.1);
+      border: 2px solid var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+
+    .success-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* Skjul/vis seksjoner */
+    .hidden { display: none !important; }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin: 20px 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <span class="logo-text">AyMedia</span>
+  </div>
+
+  <!-- Kort -->
+  <div class="card">
+
+    <!-- Suksess-visning (skjult til aktivering) -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00E5A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="success-title">TV aktivert!</div>
+      <div class="success-text">Din enhet er nå koblet til AyMedia.<br>Du kan lukke denne siden.</div>
+    </div>
+
+    <!-- Hovedinnhold -->
+    <div id="mainContent">
+      <div class="card-title">Aktiver din enhet</div>
+      <div class="card-subtitle">Logg inn og tast inn koden som vises på TV-en din.</div>
+
+      <!-- Innlogget-badge -->
+      <div class="user-badge" id="userBadge">
+        <div class="user-dot"></div>
+        <span class="user-email" id="userEmail"></span>
+        <button class="user-logout" onclick="signOut()">Logg ut</button>
+      </div>
+
+      <!-- Innlogging (vises når ikke innlogget) -->
+      <div id="authSection">
+        <div class="section-label">Logg inn</div>
+        <div class="input-group">
+          <input type="email" class="input-field" id="emailInput" placeholder="E-post" autocomplete="email">
+          <input type="password" class="input-field" id="passInput" placeholder="Passord" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" onclick="signIn()" id="loginBtn">Logg inn</button>
+        <div class="spinner" id="loginSpinner"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Kode-seksjon -->
+      <div class="code-section">
+        <div class="section-label">Aktiveringskode</div>
+        <input type="text" class="code-input" id="codeInput"
+          placeholder="XXX XXX" maxlength="7"
+          oninput="formatCode(this)">
+      </div>
+
+      <!-- Aktiver-knapp -->
+      <button class="btn btn-primary" onclick="activate()" id="activateBtn" disabled>
+        Aktiver TV
+      </button>
+      <div class="spinner" id="activateSpinner"></div>
+
+      <!-- Melding -->
+      <div class="message" id="message"></div>
+    </div>
+  </div>
+
+  <div class="footer">AyMedia · ay.no</div>
+</div>
+
+<!-- Firebase -->
+<script type="module">
+  const FIREBASE_API_KEY = 'AIzaSyDmqMK8vnwjQObOZowg845iiXLTlCqI5Lk';
+  const SIGNAL_BASE = 'https://signal.ay.no';
+
+  let currentUser = null;
+  let idToken = null;
+
+  // Hent kode fra URL (?kode=XXXXXX)
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const kode = params.get('kode');
+    if (kode) {
+      const clean = kode.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const formatted = clean.length === 6
+        ? `${clean.substring(0, 3)} ${clean.substring(3)}`
+        : clean;
+      document.getElementById('codeInput').value = formatted;
+      checkActivateReady();
+    }
+  });
+
+  // Formater kode mens bruker skriver
+  window.formatCode = (input) => {
+    let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (val.length > 3) val = val.substring(0, 3) + ' ' + val.substring(3, 6);
+    input.value = val;
+    checkActivateReady();
+  };
+
+  function checkActivateReady() {
+    const code = document.getElementById('codeInput').value.replace(/\s/g, '');
+    const btn = document.getElementById('activateBtn');
+    btn.disabled = !(currentUser && code.length === 6);
+  }
+
+  // Innlogging
+  window.signIn = async () => {
+    const email = document.getElementById('emailInput').value.trim();
+    const pass = document.getElementById('passInput').value;
+    if (!email || !pass) return showMessage('Fyll inn e-post og passord', 'error');
+
+    setLoading('login', true);
+    try {
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Innlogging feilet');
+
+      currentUser = data.localId;
+      idToken = data.idToken;
+
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('userBadge').classList.add('show');
+      document.getElementById('userEmail').textContent = email;
+      checkActivateReady();
+    } catch (e) {
+      showMessage(e.message === 'INVALID_LOGIN_CREDENTIALS'
+        ? 'Feil e-post eller passord' : e.message, 'error');
+    } finally {
+      setLoading('login', false);
+    }
+  };
+
+  // Logg ut
+  window.signOut = () => {
+    currentUser = null;
+    idToken = null;
+    document.getElementById('authSection').classList.remove('hidden');
+    document.getElementById('userBadge').classList.remove('show');
+    document.getElementById('userEmail').textContent = '';
+    document.getElementById('activateBtn').disabled = true;
+    hideMessage();
+  };
+
+  // Aktiver
+  window.activate = async () => {
+    const code = document.getElementById('codeInput').value.replace(/\s/g, '');
+    if (code.length !== 6) return showMessage('Skriv inn 6-tegns kode', 'error');
+    if (!idToken) return showMessage('Logg inn først', 'error');
+
+    setLoading('activate', true);
+    try {
+      const res = await fetch(`${SIGNAL_BASE}/api/activate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, idToken })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Aktivering feilet');
+
+      // Suksess!
+      document.getElementById('mainContent').classList.add('hidden');
+      document.getElementById('successOverlay').classList.add('show');
+    } catch (e) {
+      showMessage(e.message, 'error');
+    } finally {
+      setLoading('activate', false);
+    }
+  };
+
+  // Enter-tast
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      if (currentUser) activate();
+      else window.signIn();
+    }
+  });
+
+  function setLoading(type, loading) {
+    if (type === 'login') {
+      document.getElementById('loginBtn').style.display = loading ? 'none' : 'block';
+      document.getElementById('loginSpinner').style.display = loading ? 'block' : 'none';
+    } else {
+      document.getElementById('activateBtn').style.display = loading ? 'none' : 'block';
+      document.getElementById('activateSpinner').style.display = loading ? 'block' : 'none';
+    }
+  }
+
+  function showMessage(text, type) {
+    const el = document.getElementById('message');
+    el.textContent = text;
+    el.className = `message ${type}`;
+  }
+
+  function hideMessage() {
+    document.getElementById('message').className = 'message';
+  }
+</script>
+
+</body>
+</html>
