@@ -46,14 +46,14 @@ nav a.cta{background:#2dd4bf18;color:var(--teal);border:1px solid #2dd4bf40;padd
 .knapper{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Hero */
-.hero{position:relative;text-align:center;padding:110px 0 70px;overflow:hidden}
+.hero{position:relative;text-align:center;padding:64px 0 44px;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(55% 55% at 50% 0%,#6366f13a,transparent 70%),radial-gradient(40% 40% at 80% 70%,#2dd4bf14,transparent 70%);pointer-events:none}
 .hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);pointer-events:none}
 .hero .inner{position:relative;z-index:1}
-.merkelapp{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo-light);background:var(--indigo-dim);border:1px solid #6366f140;padding:6px 14px;border-radius:999px;margin-bottom:26px}
-.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(44px,7.5vw,88px);line-height:1.02;letter-spacing:-2.5px;color:#fff;margin-bottom:24px}
+.merkelapp{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo-light);background:var(--indigo-dim);border:1px solid #6366f140;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1px;color:#fff;margin-bottom:16px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--indigo-light),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.ingress{font-size:clamp(17px,2vw,20px);color:var(--text2);max-width:640px;margin:0 auto 34px}
+.hero p.ingress{font-size:clamp(16px,1.8vw,18px);color:var(--text2);max-width:620px;margin:0 auto 26px}
 .hero .knapper{justify-content:center}
 
 /* Seksjoner */
@@ -128,7 +128,7 @@ footer nav{margin:0;gap:18px}
 }
 @media(max-width:620px){
   section{padding:70px 0}
-  .hero{padding:80px 0 50px}
+  .hero{padding:48px 0 36px}
   .apper,.infra,.trekk{grid-template-columns:1fr}
   .skjerm.mobil{display:none}
 }
@@ -152,7 +152,7 @@ footer nav{margin:0;gap:18px}
 <section class="hero">
   <div class="inner">
     <div class="merkelapp">🇳🇴 Norske verktøy for norske bedrifter</div>
-    <h1>Verktøy som<br><em>faktisk virker</em></h1>
+    <h1>Verktøy som <em>faktisk virker</em></h1>
     <p class="ingress">Enkle, pålitelige løsninger for bedrifter som vil bruke tiden på det som teller – ikke på teknologi. Først ut: et komplett system for dyreklinikker.</p>
     <div class="knapper">
       <a class="btn primar" href="https://vet.ay.no">Se VeterinærArena →</a>
