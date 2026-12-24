@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ayno – verktøy som faktisk virker</title>
-<meta name="description" content="Norske verktøy for norske bedrifter. VeterinærArena – journal, resept og timebok for dyreklinikker – og flere apper under utvikling.">
+<meta name="description" content="Norske verktøy for norske bedrifter. VeterinærArena for dyreklinikken, VaktArena for felles veterinærvakt, og flere apper under utvikling.">
 <meta property="og:title" content="Ayno – verktøy som faktisk virker">
-<meta property="og:description" content="Norske verktøy for norske bedrifter. Prøv VeterinærArena.">
+<meta property="og:description" content="Norske verktøy for norske bedrifter. Prøv VeterinærArena og VaktArena.">
 <meta property="og:image" content="https://ay.no/img/vet/start.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --indigo:#6366f1;--indigo-light:#818cf8;--indigo-dim:#6366f120;
-  --teal:#2dd4bf;--emerald:#34d399;
+  --teal:#2dd4bf;--gull:#f5b93f;--emerald:#34d399;
   --obsidian:#080810;--surface:#0f0f1a;--surface2:#151524;
   --border:#ffffff12;--text:#e2e8f0;--text2:#94a3b8;
   --bredde:1160px;
@@ -79,6 +79,26 @@ ul.hake li::before{content:'';position:absolute;left:2px;top:.5em;width:14px;hei
 .skjerm{border-radius:14px;overflow:hidden;border:1px solid #ffffff1a;box-shadow:0 40px 90px -30px #000c,0 0 0 1px #2dd4bf10}
 .skjerm.mobil{position:absolute;width:30%;left:-8%;bottom:-10%;border-radius:22px;border:5px solid #1f2a2e}
 
+/* VaktArena: samme oppsett, speilvendt og i gull */
+.spot.vakt{background:linear-gradient(180deg,#17130a 0%,var(--obsidian) 100%);border-top:0}
+.spot.vakt::before{right:auto;left:-20%;background:radial-gradient(closest-side,#f5b93f30,transparent)}
+.spot.vakt .inner.par{grid-template-columns:1.3fr 1fr}
+.spot.vakt .vet-merke small{color:var(--gull)}
+.spot.vakt .vet-merke img{width:48px;height:48px;border-radius:12px}
+.spot.vakt ul.hake li::before{border-color:var(--gull)}
+.spot.vakt .skjerm{box-shadow:0 40px 90px -30px #000c,0 0 0 1px #f5b93f18}
+.spot.vakt .skjerm.mobil{left:auto;right:-6%}
+.btn.gull{background:var(--gull);color:#241a04;box-shadow:0 10px 30px -10px #f5b93f88}
+.btn.gull:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* Film og pilot */
+.film{text-align:center}
+.film .ledetekst{margin:0 auto}
+.film video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:36px auto 0;border-radius:16px;border:1px solid #ffffff1a;background:#000}
+.film .knapper{justify-content:center;margin-top:28px}
+.film .trekk{text-align:left;margin-top:40px}
+[hidden]{display:none!important}
+
 /* Trekk */
 .spot .inner.bunn{display:block}
 .trekk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
@@ -123,7 +143,9 @@ footer nav{margin:0;gap:18px}
 @media(max-width:960px){
   nav a:not(.cta){display:none}
   .spot .inner,.om .inner{grid-template-columns:1fr;gap:40px}
-  .skjerm.mobil{left:auto;right:-4%;width:28%}
+  .spot.vakt .inner.par{grid-template-columns:1fr}
+  .spot.vakt .skjermer{order:2}
+  .skjerm.mobil,.spot.vakt .skjerm.mobil{left:auto;right:-4%;width:28%}
   .apper,.infra,.trekk{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
@@ -141,6 +163,7 @@ footer nav{margin:0;gap:18px}
     <a class="logo" href="/">ayno<span>.</span></a>
     <nav>
       <a href="#veterinaerarena">VeterinærArena</a>
+      <a href="#vaktarena">VaktArena</a>
       <a href="#apper">Apper</a>
       <a href="#tjenester">Tjenester</a>
       <a href="#om">Om oss</a>
@@ -153,10 +176,11 @@ footer nav{margin:0;gap:18px}
   <div class="inner">
     <div class="merkelapp">🇳🇴 Norske verktøy for norske bedrifter</div>
     <h1>Verktøy som <em>faktisk virker</em></h1>
-    <p class="ingress">Enkle, pålitelige løsninger for bedrifter som vil bruke tiden på det som teller – ikke på teknologi. Først ut: et komplett system for dyreklinikker.</p>
+    <p class="ingress">Enkle, pålitelige løsninger for bedrifter som vil bruke tiden på det som teller – ikke på teknologi. Først ut: et komplett system for dyreklinikker, og felles vaktordning mellom dem.</p>
     <div class="knapper">
       <a class="btn primar" href="https://vet.ay.no">Se VeterinærArena →</a>
-      <a class="btn spokelse" href="#apper">Alle apper under utvikling ↓</a>
+      <a class="btn gull" href="#vaktarena">Se VaktArena ↓</a>
+      <a class="btn spokelse" href="#apper">Alle apper ↓</a>
     </div>
   </div>
 </section>
@@ -193,6 +217,50 @@ footer nav{margin:0;gap:18px}
   </div>
 </section>
 
+<section class="spot vakt" id="vaktarena">
+  <div class="inner par">
+    <div class="skjermer">
+      <div class="skjerm"><img src="/img/vakt/plan.jpg" alt="Vaktplanen i VaktArena med vakter fordelt på flere klinikker" width="1440" height="880" loading="lazy"></div>
+      <div class="skjerm mobil"><img src="/img/vakt/vaktside.jpg" alt="Vaktsiden for dyreeiere på mobil, med navn og telefonnummer til vakten" width="540" height="1097" loading="lazy"></div>
+    </div>
+    <div>
+      <div class="vet-merke"><img src="/img/vakt/symbol.svg" alt="" width="48" height="48"><div><small>Beta · prøv demoen</small><b>VaktArena</b></div></div>
+      <h2>Klinikkene deler på vakten</h2>
+      <p>Én felles vaktplan for alle klinikkene i samarbeidet. Hver klinikk beholder sitt eget journalsystem og sine egne priser. VaktArena tar seg bare av vaktordningen.</p>
+      <ul class="hake">
+        <li>Turnus med jevn fordeling, der helg og røde dager teller mer</li>
+        <li>Varsler i god tid når en vakt mangler dekning</li>
+        <li>Vaktbytte, fravær og ønsker på ett sted</li>
+        <li>Egen vaktside som viser dyreeierne hvem de skal ringe nå</li>
+        <li>Vaktrapport til dyrets faste klinikk, og ferdig rapport til kommunen</li>
+      </ul>
+      <div class="knapper">
+        <a class="btn gull" href="https://vaktarena-production.up.railway.app">Prøv demoen</a>
+        <a class="btn spokelse" href="mailto:post@ay.no?subject=VaktArena">Spør om VaktArena</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="pilot">
+  <div class="inner">
+    <div class="etikett">For dyreklinikker</div>
+    <h2>Bli pilotklinikk</h2>
+    <p class="ledetekst">Vi søker klinikker som vil ta VeterinærArena i bruk tidlig og være med på å forme det.</p>
+    <!-- Vises når promo/vet-vakt.mp4 finnes -->
+    <video id="promofilm" hidden controls playsinline preload="metadata" src="/promo/vet-vakt.mp4"></video>
+    <div class="trekk">
+      <div><b>Gratis i pilotperioden</b><span>dere betaler ingenting mens vi tester sammen</span></div>
+      <div><b>Høyst 25 % første år</b><span>av det dere betaler dagens leverandør</span></div>
+      <div><b>Aldri over 85 %</b><span>prisen øker jevnt til taket over de tre neste årene</span></div>
+    </div>
+    <div class="knapper">
+      <a class="btn teal" href="mailto:post@ay.no?subject=Pilotklinikk">Meld interesse</a>
+      <a class="btn spokelse" id="promopdf" hidden href="/promo/vet-vakt.pdf">Les beskrivelsen (PDF)</a>
+    </div>
+  </div>
+</section>
+
 <section id="apper">
   <div class="inner">
     <div class="etikett">Under utvikling</div>
@@ -201,6 +269,7 @@ footer nav{margin:0;gap:18px}
     <div class="apper">
       <div class="app"><div class="topp"><div class="emoji">📡</div><h3>SMS Gateway</h3><span class="status live">I drift</span></div><p>Send og motta SMS fra egne systemer via sms.ay.no – med en vanlig Android-telefon som sender.</p><a href="https://sms.ay.no">sms.ay.no →</a></div>
       <div class="app"><div class="topp"><div class="emoji">🐾</div><h3>VeterinærArena</h3><span class="status beta">Beta</span></div><p>Journal, resept, timebok og faktura for dyreklinikker, med kunde-app.</p><a href="https://vet.ay.no">vet.ay.no →</a></div>
+      <div class="app"><div class="topp"><div class="emoji">🕐</div><h3>VaktArena</h3><span class="status beta">Beta</span></div><p>Felles vaktordning for dyreklinikker, med vaktside for dyreeierne.</p><a href="https://vaktarena-production.up.railway.app">Prøv demoen →</a></div>
       <div class="app"><div class="topp"><div class="emoji">🖥️</div><h3>Ayno Remote</h3><span class="status beta">Beta</span></div><p>Fjernhjelp der kunden har kontrollen: se skjermen, styr og send filer – bare når kunden sier ja.</p><a href="https://remote.ay.no">remote.ay.no →</a></div>
       <div class="app"><div class="topp"><div class="emoji">📊</div><h3>RegnskapArena</h3><span class="status utv">Utvikling</span></div><p>Regnskap og skatt for små bedrifter, levert rett i Altinn.</p></div>
       <div class="app"><div class="topp"><div class="emoji">🏢</div><h3>Bedrift</h3><span class="status utv">Utvikling</span></div><p>Firma-, regnskaps- og eieroppslag mot norske bedriftsdata. Fungerer også uten nett.</p></div>
@@ -240,7 +309,7 @@ footer nav{margin:0;gap:18px}
     <div class="stats">
       <div><b>100%</b><span>Norsk driftet</span></div>
       <div><b>EU</b><span>Datalagring</span></div>
-      <div><b>1</b><span>system i beta</span></div>
+      <div><b>3</b><span>systemer i beta</span></div>
       <div><b>0</b><span>Unødvendig kompleksitet</span></div>
     </div>
   </div>
@@ -252,6 +321,7 @@ footer nav{margin:0;gap:18px}
     <span>© 2026 Ayno · ay.no · <a href="mailto:post@ay.no">post@ay.no</a></span>
     <nav>
       <a href="https://vet.ay.no">VeterinærArena</a>
+      <a href="#vaktarena">VaktArena</a>
       <a href="https://sms.ay.no">SMS Gateway</a>
       <a href="https://remote.ay.no">Ayno Remote</a>
       <a href="https://apper.ay.no">Alle apper</a>
@@ -259,5 +329,14 @@ footer nav{margin:0;gap:18px}
   </div>
 </footer>
 
+<script>
+// Film og PDF vises først når filene ligger i /promo
+(function(){
+  var v=document.getElementById('promofilm'),p=document.getElementById('promopdf');
+  function vis(){v.hidden=false}
+  if(v.readyState>0)vis();else v.addEventListener('loadedmetadata',vis);
+  fetch(p.getAttribute('href'),{method:'HEAD'}).then(function(r){if(r.ok)p.hidden=false}).catch(function(){});
+})();
+</script>
 </body>
 </html>
